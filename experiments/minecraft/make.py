@@ -178,6 +178,12 @@ CUES = {
     "wchunk": [(0.2, "pop"), ("s1", "mc:Grass_dig1@0.4"), ("s1+0.6", "mc:Grass_dig1@0.4"), ("s1+1.2", "mc:Grass_dig1@0.4")],
     "wreal": [(0.2, "mc:Click@0.3"), ("s1+0.6", "whoosh"), ("s2", "mc:Bell_use1@0.5~1.5")],
     # 구리 반 블록 편 (운영자 2026-11-25)
+    "zhook": [(0.1, "whoosh"), ("s1", "boom"), ("s1+0.35", "slap")],
+    "zwhat": [(0.3, "pop"), (0.9, "slap"), ("s1+0.1", "whoosh"), ("s1+1.0", "crack")],
+    "zname": [(0.3, "mc:Click@0.3"), (0.6, "mc:Click@0.3"), (0.9, "mc:Click@0.3"), ("s1+0.2", "pop")],
+    "zhist": [(0.1, "mc:Page_turn1@0.5"), ("s2", "whoosh"), ("s2+0.3", "pop")],
+    "zwhy": [(0.1, "whoosh"), ("s1", "whoosh"), ("s1+0.6", "pop")],
+    "zreal": [(0.1, "pop"), ("s1", "whoosh")],
     "qhook": [(0.1, "whoosh"), ("s2", "pop"), ("s2+0.05", "slap")],
     "qnotch": [(0.1, "mc:Page_turn1@0.5"), ("s1", "mc:Page_turn2@0.5"), ("s1+0.3", "pop")],
     "qinvis": [(0.1, "whoosh"), ("s1", "pop"), ("s2+0.4", "mc:Stone_dig1@0.5"), ("s2+0.55", "slap"), ("s3", "pop"), ("s3+0.35", "pop"), ("s3+0.7", "boom")],
