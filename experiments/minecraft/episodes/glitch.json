@@ -9,7 +9,7 @@
  "punch": true,
  "coverBlock": "glitch",
  "coverColor": "#f800f8",
- "coverSize": 200,
+ "coverSize": 180,
  "nextBlock": "powder",
  "scenes": [
   {
@@ -113,5 +113,6 @@
     ]
    ]
   }
- ]
+ ],
+ "coverDY": 120
 }
