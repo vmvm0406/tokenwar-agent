@@ -9,7 +9,7 @@
  "punch": true,
  "coverBlock": "powder",
  "coverColor": "#e8f4ff",
- "coverSize": 200,
+ "coverSize": 220,
  "nextBlock": "soul",
  "scenes": [
   {
@@ -121,5 +121,6 @@
   "sub": "좀비가|새로운 몬스터로 변합니다",
   "say": "[curious] 좀비가, 새로운 몬스터로 변합니다.",
   "seed": 11
- }
+ },
+ "coverDY": 0
 }
