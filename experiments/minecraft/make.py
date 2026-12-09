@@ -178,6 +178,11 @@ CUES = {
     "wchunk": [(0.2, "pop"), ("s1", "mc:Grass_dig1@0.4"), ("s1+0.6", "mc:Grass_dig1@0.4"), ("s1+1.2", "mc:Grass_dig1@0.4")],
     "wreal": [(0.2, "mc:Click@0.3"), ("s1+0.6", "whoosh"), ("s2", "mc:Bell_use1@0.5~1.5")],
     # 구리 반 블록 편 (운영자 2026-11-25)
+    "vhook": [(1.1, "whoosh"), ("s1", "pop")],
+    "vbasic": [(0.1, "pop"), ("s1", "whoosh"), ("s2", "crack")],
+    "vleather": [(0.1, "pop"), ("s1", "pop"), ("s1+0.8", "mc:Click@0.3")],
+    "vupd": [(0.1, "whoosh"), ("s1+0.33", "boom"), ("s2", "slap"), ("s3", "whoosh"), ("s4+0.28", "boom"), ("s5+0.58", "pop"), ("s6+0.7", "slap")],
+    "vreal": [(0.1, "whoosh"), ("s1", "pop")],
     "zhook": [(0.1, "whoosh"), ("s1", "boom"), ("s1+0.35", "slap")],
     "zwhat": [(0.3, "pop"), (0.9, "slap"), ("s1+0.1", "whoosh"), ("s1+1.0", "crack")],
     "zname": [(0.3, "mc:Click@0.3"), (0.6, "mc:Click@0.3"), (0.9, "mc:Click@0.3"), ("s1+0.2", "pop")],
