@@ -291,7 +291,7 @@ def build_audio(ep, voice):
         for at, kind in CUES.get(s["scene"], []):
             sec = cue_time(at, s)
             i = int((s["t0"] + sec) * SR); x = sfx(kind); fx[i: i + len(x)] += x[: len(fx) - i]
-    mix = mix + fx * 0.55
+    mix = mix + fx * ep.get("sfx_gain", 0.3)   # 효과음 크기 (운영자 2026-12-09 "효과음 너무 커": 0.55 → 0.3)
     return scenes, mix[: int(SR * total)], total
 
 
@@ -387,6 +387,31 @@ def onetake_audio(ep, voice):
     if ep.get("max_gap"):   # 긴 쉼 줄이기: 이보다 긴 조용한 구간은 이 길이로 (운영자 2026-11-22 "30~40초")
         audio, remap = squeeze_gaps(audio, float(ep["max_gap"]))
         times = [(remap(a), remap(b)) for a, b in times]
+    rep = ep.get("replace_first")
+    if rep:   # 첫 줄만 따로 녹음해 바꿔 끼움: 본문은 저장된 한 번 녹음을 그대로 쓰고 첫 줄 구간만 교체 (운영자 2026-12-09 '훅 한 줄만', 일레븐랩스 한도)
+        b1 = {"text": rep["say"], "model_id": "eleven_v3", "language_code": "ko", "voice_settings": {"stability": float(ep.get("stability", 0.5))}}
+        if rep.get("seed", ep.get("seed")) is not None:
+            b1["seed"] = rep.get("seed", ep.get("seed"))
+        h1 = hashlib.sha256(json.dumps([voice, b1, "solo"], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:24]
+        f1 = tts.ELEVEN_CACHE / f"v3solo_{h1}.mp3"
+        if not f1.exists():
+            d1 = tts._eleven(f"/text-to-speech/{voice}?output_format=mp3_44100_128", tts.eleven_key(), b1, accept="audio/mpeg")
+            f1.write_bytes(d1 if isinstance(d1, (bytes, bytearray)) else d1.encode("latin1"))
+            print(f"  ElevenLabs v3 {len(rep['say'])}자 (첫 줄만 따로)", file=sys.stderr)
+        if tempo != 1.0:
+            ft1 = f1.with_name(f1.stem + f"_x{tempo:.2f}.mp3")
+            if not ft1.exists():
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(f1), "-af", f"atempo={tempo}", "-b:a", "192k", str(ft1)], check=True)
+            f1 = ft1
+        c1 = trim(decode(f1))
+        cut = max(0, int((times[1][0] - 0.12) * SR))   # 둘째 줄 시작 조금 앞까지가 옛 첫 줄
+        gap = int(SR * 0.12)
+        rms = lambda x: float(np.sqrt(np.mean(x[np.abs(x) > 0.02] ** 2))) if np.any(np.abs(x) > 0.02) else 1.0
+        c1 = c1 * (rms(audio[cut:]) / rms(c1))   # 본문 목소리 크기에 맞춤
+        delta = (len(c1) + gap) / SR - cut / SR
+        audio = np.concatenate([c1, np.zeros(gap, np.float32), audio[cut:]])
+        times = [(0.0, len(c1) / SR)] + [(a + delta, b + delta) for a, b in times[1:]]
+        si0, l0 = lines[0]; lines[0] = (si0, [rep["sub"]] + list(l0[1:]))
     for si, l in clips:
         c = decode(HERE / l[2][5:])
         # 본문 끝 무음을 0.05초만 남기고 잘라 속삭임이 늦게 나오지 않게 (운영자 2026-11-23 '조오금 늦게 나온다')
@@ -431,7 +456,7 @@ def build_onetake(ep, voice):
         for at, kind in CUES.get(s["scene"], []):
             sec = cue_time(at, s)
             j = int((s["t0"] + sec) * SR); x = sfx(kind); fx[j: j + len(x)] += x[: len(fx) - j]
-    return scenes, (mix + fx * 0.55)[: int(SR * total)], total
+    return scenes, (mix + fx * ep.get("sfx_gain", 0.3))[: int(SR * total)], total   # 효과음 크기 (운영자 2026-12-09 "너무 커")
 
 
 def serve():

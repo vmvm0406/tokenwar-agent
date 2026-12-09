@@ -2020,11 +2020,13 @@ const SC = {
     if (u > 0.7) bigX(W / 2 + 290, 470, clamp((u - 0.7) / 0.2));
     bigWord('변신 X', u - 0.6, '#ff6b5a');
   },
-  vreal(t, d) {
+  vreal(t, d) {   // 깊은 눈에 빠짐 → 설피(마인크래프트 아이템처럼 그린 그림)를 신고 눈 위를 걸음
     bg(); const [k, u] = cut(t, d, 2);
-    if (k === 0) { snowStage(t, (y0) => bootLeg(W / 2, y0 + ease(clamp(u / 0.8)) * 160, false), W / 2); return; }
-    const walk = clamp(u / 1.6); snowStage(t, (y0) => bootLeg(lerp(830, 250, walk), y0 + Math.abs(Math.sin(u * 7)) * -10, true), null);
-    bigWord('설피', u - 0.3, '#e0b070');
+    if (k === 0) { snowStage(t, (y0) => mob3('steve', W / 2, y0 + ease(clamp((u - 0.2) / 0.8)) * 260, 540, {walk: u < 0.3 ? u * 9 : undefined})); return; }
+    const q = back(u / 0.3) * (1 - ease(clamp((u - 0.8) / 0.25))); if (q > 0) { ctx.imageSmoothingEnabled = false; ctx.drawImage(SHOE, W / 2 - 150 * q, 450 - 150 * q, 300 * q, 300 * q); }   // 아이템처럼 먼저 크게 보여 주고 사라짐
+    const walk = clamp((u - 0.9) / 1.4), x = lerp(760, 300, walk);
+    if (u > 0.85) snowStage(t, (y0) => { mob3('steve', x, y0 - 14, 540, {walk: u * 9}); shoeUnder(x, y0 - 6); }); else snowStage(t, () => {});
+    bigWord('설피', u - 0.15, '#e0b070');
   },
   follow(t, d) {
     bg('#07070a', '#0d0d12', 0.02);
@@ -2245,12 +2247,22 @@ function workSign(cx, cy, s) {   // 공사장 표지판 (우리 픽셀 그림): 
   ctx.restore();
   ctx.fillStyle = '#000'; ctx.fillRect(cx - s * 0.04, cy - s * 0.28, s * 0.08, s * 0.34); ctx.fillRect(cx - s * 0.04, cy + s * 0.12, s * 0.08, s * 0.08);
 }
-function mob3(skin, cx, footY, h, o = {}) { MOB3D.draw(ctx, Object.assign({skin, cx, footY, h}, o)); }
+function mob3(skin, cx, footY, h, o = {}) { if (footY <= 762) groundShadow(cx, 760 + (footY - 760), h * 0.26); MOB3D.draw(ctx, Object.assign({skin, cx, footY, h}, o)); }
 function throwArm(u) { if (u < 0) return -Math.PI / 2; if (u < 0.25) return lerp(-Math.PI / 2, -Math.PI * 0.95, ease(u / 0.25)); if (u < 0.4) return lerp(-Math.PI * 0.95, -Math.PI * 0.35, ease((u - 0.25) / 0.15)); return lerp(-Math.PI * 0.35, -Math.PI / 2, clamp((u - 0.4) / 0.4)); }
 function iceBall(u) {   // 프로스트바이트 오른손에서 왼쪽 앞으로 (점점 커지며 다가옴)
   if (u < 0 || u > 0.7) return; const q = u / 0.7, x = lerp(W / 2 - 60, 140, q), y = lerp(330, 470, q) - Math.sin(q * Math.PI) * 90, s = lerp(60, 230, q * q);
   ctx.imageSmoothingEnabled = false; ctx.drawImage(IMG.iceball, x - s / 2, y - s / 2, s, s);
   if (q > 0.9) puff(x, y, (q - 0.9) / 0.1, '#bfe3ff');
+}
+const SHOE = (() => {   // 설피 아이템 그림 (우리 픽셀 그림, 16칸, 마인크래프트 아이템처럼 검은 테두리)
+  const M = ['......kkkk......', '....kkllllkk....', '...klwwwwwwlk...', '..klwcwccwcwdk..', '..kwccwccwccwk..', '.klcwccwccwccdk.', '.kwsssssssssswk.', '.kwcccsssscccdk.', '.kwsssssssssswk.', '.klcwccwccwccdk.', '..kwccwccwccdk..', '..kwcwccwcwcdk..', '..kdwccwccwcdk..', '...kdwwccwwdk...', '....kddwwddk....', '.....kkkkkk.....'];
+  const P = {k: '#24160a', d: '#6b4520', w: '#9a6530', l: '#c08848', c: '#e2d2a8', s: '#4a2c14'};
+  const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d');
+  M.forEach((row, y) => [...row].forEach((ch, x) => { if (P[ch]) { g.fillStyle = P[ch]; g.fillRect(x, y, 1, 1); } }));
+  return c;
+})();
+function shoeUnder(cx, y) {   // 발밑 설피 (옆에서 본 납작한 모양)
+  ctx.save(); ctx.translate(cx, y); ctx.scale(1, 0.28); ctx.rotate(Math.PI / 2); ctx.imageSmoothingEnabled = false; ctx.drawImage(SHOE, -110, -110, 220, 220); ctx.restore();
 }
 function cut(t, d, n) { let k = 0; for (let i = 1; i < n; i++) if (t >= subAt(i, d * i / n)) k = i; return [k, t - (k ? subAt(k, d * k / n) : 0)]; }   // 지금 몇 번째 자막 컷인지, 그 컷 안의 시간
 function bigWord(w, u, col = '#fff', y = 190) {   // 가운데 큰 명사 글자: 커지며 들어오고 잠깐 색이 갈라졌다 자리 잡음
@@ -2259,10 +2271,25 @@ function bigWord(w, u, col = '#fff', y = 190) {   // 가운데 큰 명사 글자
   if (u < 0.35) { const o = (1 - u / 0.35) * 14; text(w, -o, 0, sz, '#ff2a6a', 'G14', 'center', 0); text(w, o, 0, sz, '#2ad4ff', 'G14', 'center', 0); }
   text(w, 0, 0, sz, col, 'G14', 'center', 16); ctx.restore();
 }
-function snowRow(y0) { const S = 150; ctx.imageSmoothingEnabled = false; for (let x = -S; x < W + S; x += S) { ctx.drawImage(IMG.ptex, x, y0, S, S); ctx.drawImage(IMG.ptex, x, y0 + S, S, S); } ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillRect(-S, y0 + S, W + 2 * S, S); ctx.fillStyle = '#fff'; ctx.fillRect(-S, y0, W + 2 * S, 6); }
-function snowStage(t, drawMob, holeX) {   // 옆에서 본 가루눈 바닥: 몹을 그리고 앞쪽 눈이 아래를 가림
-  const y0 = 760; drawMob(y0); snowRow(y0);
-  const R = rnd(3); for (let i = 0; i < 14; i++) { const x = (R() * W + t * 30 * (0.5 + R())) % W, y = (R() * 500 + t * 80 * (0.5 + R())) % 560; ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.fillRect(snap(x), snap(y), 10, 10); }
+function snowTop(y0) {   // 눈 바닥 윗면: 뒤로 갈수록 좁아지는 원근 (운영자 2026-12-09 '바닥인 느낌이 없다')
+  ctx.imageSmoothingEnabled = false; const D = 230, rows = 6;
+  for (let r = 0; r < rows; r++) {
+    const f0 = r / rows, f1 = (r + 1) / rows, ya = y0 - D + D * f0 * f0, yb = y0 - D + D * f1 * f1, sc = lerp(0.55, 1, f0), S = 150 * sc;
+    for (let x = W / 2 - S * 8; x < W / 2 + S * 8; x += S) ctx.drawImage(IMG.ptex, x, ya, S, yb - ya + 1);
+  }
+  const g = ctx.createLinearGradient(0, y0 - D, 0, y0); g.addColorStop(0, 'rgba(16,19,24,0.85)'); g.addColorStop(0.5, 'rgba(16,19,24,0.15)'); g.addColorStop(1, 'rgba(16,19,24,0)');
+  ctx.fillStyle = g; ctx.fillRect(-200, y0 - D - 2, W + 400, D + 4);
+}
+function snowRow(y0) {   // 앞면 (블록 옆면처럼 조금 어둡게)
+  const S = 150; ctx.imageSmoothingEnabled = false;
+  for (let x = -S; x < W + S; x += S) { ctx.drawImage(IMG.ptex, x, y0, S, S); ctx.drawImage(IMG.ptex, x, y0 + S, S, S); }
+  ctx.fillStyle = 'rgba(30,40,60,0.22)'; ctx.fillRect(-S, y0, W + 2 * S, S); ctx.fillStyle = 'rgba(30,40,60,0.36)'; ctx.fillRect(-S, y0 + S, W + 2 * S, S);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(-S, y0 - 3, W + 2 * S, 6);
+}
+function groundShadow(x, y0, w = 150) { ctx.fillStyle = 'rgba(40,60,90,0.28)'; ctx.beginPath(); ctx.ellipse(x, y0 - 18, w, 22, 0, 0, 6.283); ctx.fill(); }
+function snowStage(t, drawMob, holeX) {   // 눈 바닥(윗면 원근 + 앞면): 몹을 그리고 앞면이 빠진 아래쪽을 가림
+  const y0 = 760; snowTop(y0); drawMob(y0); snowRow(y0);
+  const R = rnd(3); for (let i = 0; i < 14; i++) { const x = (R() * W + t * 30 * (0.5 + R())) % W, y = (R() * 500 + t * 80 * (0.5 + R())) % 520; ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.fillRect(snap(x), snap(y), 10, 10); }
 }
 function snowStageOne(x, drawMob) { const y0 = 600; drawMob(y0); ctx.save(); ctx.beginPath(); ctx.rect(x - 190, y0, 380, 400); ctx.clip(); snowRow(y0); ctx.restore(); }
 function mob(img, cx, footY, h, bob) { const w = h * img.width / img.height; ctx.imageSmoothingEnabled = false; ctx.drawImage(img, cx - w / 2, footY - h - Math.abs(bob), w, h); }

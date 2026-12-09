@@ -42,24 +42,26 @@ function part(tex, w, h, d, u, v, inf = 0, tint = null, mirror = false) {
   return new THREE.Mesh(g, mat);
 }
 
+function hasPixels(tex, x, y, w, h) { const c = document.createElement('canvas'); c.width = tex.image.width; c.height = tex.image.height; const g = c.getContext('2d'); g.drawImage(tex.image, 0, 0); const d = g.getImageData(x, y, w, h).data; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) return true; return false; }
 const at = (m, x, y, z) => { m.position.set(x, y, z); return m; };
 function build(skin, armor) {
   const s = SK[skin], tex = TEX[skin], tall = tex.image.height === 64, aw = s.thin ? 2 : 4;
+  const ownL = tall && hasPixels(tex, 32, 48, 16, 16);   // 왼팔·왼다리 칸이 비어 있으면(좀비·허스크) 오른쪽을 뒤집어 씀 (운영자 2026-12-09 '좀비 팔 한쪽 없어졌어')
   const root = new THREE.Group(), P = {};
   const add = (name, piv, mesh, off) => { const gp = new THREE.Group(); gp.position.set(...piv); mesh.position.set(...off); gp.add(mesh); root.add(gp); P[name] = gp; return gp; };
   add('head', [0, 24, 0], part(tex, 8, 8, 8, 0, 0), [0, 4, 0]);
   add('body', [0, 12, 0], part(tex, 8, 12, 4, 16, 16), [0, 6, 0]);
   add('armR', [-6 + (s.thin ? 1 : 0) * 0, 22, 0], part(tex, aw, 12, aw, 40, 16), [-(aw / 2) + (s.thin ? 1 : 0), -4, 0]);
-  add('armL', [6, 22, 0], tall ? part(tex, aw, 12, aw, 32, 48) : part(tex, aw, 12, aw, 40, 16, 0, null, true), [(aw / 2) - (s.thin ? 1 : 0), -4, 0]);
+  add('armL', [6, 22, 0], ownL ? part(tex, aw, 12, aw, 32, 48) : part(tex, aw, 12, aw, 40, 16, 0, null, true), [(aw / 2) - (s.thin ? 1 : 0), -4, 0]);
   add('legR', [-2, 12, 0], part(tex, aw, 12, aw, 0, 16), [0, -6, 0]);
-  add('legL', [2, 12, 0], tall ? part(tex, aw, 12, aw, 16, 48) : part(tex, aw, 12, aw, 0, 16, 0, null, true), [0, -6, 0]);
+  add('legL', [2, 12, 0], ownL ? part(tex, aw, 12, aw, 16, 48) : part(tex, aw, 12, aw, 0, 16, 0, null, true), [0, -6, 0]);
   if (tall) {   // 덧옷 층 (모자·겉옷)
     P.head.add(at(part(tex, 8, 8, 8, 32, 0, 0.5), 0, 4, 0));
     P.body.add(at(part(tex, 8, 12, 4, 16, 32, 0.25), 0, 6, 0));
     P.armR.add(at(part(tex, 4, 12, 4, 40, 32, 0.25), -2, -4, 0));
-    P.armL.add(at(part(tex, 4, 12, 4, 48, 48, 0.25), 2, -4, 0));
+    if (ownL) P.armL.add(at(part(tex, 4, 12, 4, 48, 48, 0.25), 2, -4, 0));
     P.legR.add(at(part(tex, 4, 12, 4, 0, 32, 0.25), 0, -6, 0));
-    P.legL.add(at(part(tex, 4, 12, 4, 0, 48, 0.25), 0, -6, 0));
+    if (ownL) P.legL.add(at(part(tex, 4, 12, 4, 0, 48, 0.25), 0, -6, 0));
   }
   if (s.over) {   // 스트레이·프로스트바이트 겉옷 (따로 된 텍스처)
     const o = TEX[s.over], ot = o.image.height === 64, ow = s.thin ? 4 : 4;
