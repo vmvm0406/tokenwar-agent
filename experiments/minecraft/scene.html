@@ -1970,19 +1970,19 @@ const SC = {
       if (isF) bigWord('새로운 몬스터', u - 1.05, '#9fd8ff');
       return;
     }
-    const q = back(u / 0.35); texCube(IMG.ptex, W / 2, 330, 400 * q);
+    const q = back(u / 0.35); texCube(IMG.ptex, W / 2, 430, 400 * q);
     bigWord('가루눈', u - 0.1, '#e8f4ff');
   },
   vbasic(t, d) {
     bg(); const [k, u] = cut(t, d, 3);
-    if (k === 0) { const q = back(u / 0.3); texCube(IMG.ptex, W / 2 - 200, 330, 260 * q); text('2021', W / 2 + 170, 520, 110, '#cfd6e0', 'G14', 'center', 12); bigWord('1.17', u - 0.2, '#ffe45c'); return; }
+    if (k === 0) { const q = back(u / 0.3); texCube(IMG.ptex, W / 2 - 200, 430, 260 * q); text('2021', W / 2 + 170, 620, 110, '#cfd6e0', 'G14', 'center', 12); bigWord('1.17', u - 0.2, '#ffe45c'); return; }
     if (k === 1) {
       snowStage(t, (y0) => mob3('steve', lerp(SURF, 470, clamp(u / 2.2)), y0 + 200, 540, {walk: u * 3}));
       ctx.fillStyle = 'rgba(200,230,255,0.5)'; for (let i = 0; i < 6; i++) { const yy = 330 + i * 60, xx = SURF + ((u * 60 + i * 37) % 140); ctx.fillRect(snap(xx), yy, 70, 8); }
       bigWord('이동 속도 ↓', u - 0.1, '#e8f4ff'); return;
     }
     snowStage(t, (y0) => mob3('steve', W / 2 + Math.sin(u * 40) * 4 * clamp(u), y0 + 230, 540, {}));
-    frost(clamp(u / 1.2)); hearts(W / 2, 330, clamp((u - 0.3) / 1.0));
+    frost(clamp(u / 1.2)); hearts(W / 2, 400, clamp((u - 0.3) / 1.0));
     bigWord('얼어붙음', u - 0.5, '#9fd8ff');
   },
   vleather(t, d) {
@@ -2002,7 +2002,7 @@ const SC = {
     bg(); const [k, u] = cut(t, d, 6);
     if (k === 0) { snowStage(t, (y0) => mob3('skeleton', W / 2, y0 + ease(clamp(u / 0.9)) * 250, 540, {walk: u < 0.9 ? u * 8 : undefined})); return; }
     if (k === 1) { const sw = u > 0.35; snowStage(t, (y0) => mob3(sw ? 'stray' : 'skeleton', W / 2 + (u < 0.35 ? Math.sin(u * 60) * 8 : 0), y0 + 250 - (sw ? ease(clamp((u - 0.35) / 0.4)) * 250 : 0), 540, {})); if (u > 0.33 && u < 0.45) flash('rgba(220,240,255,0.6)'); if (sw) puff(W / 2, SURF, (u - 0.35) / 0.6); bigWord('스트레이', u - 0.4, '#bcd3e0'); return; }
-    if (k === 2) { stamp('12월 업데이트', u, '#7fd4ff'); text('딥 프리즈 · 26.4', W / 2, 660, 60, '#cfd6e0', 'G11B', 'center', 8); return; }
+    if (k === 2) { stamp('12월 업데이트', u, '#7fd4ff'); text('딥 프리즈 · 26.4', W / 2, 750, 60, '#cfd6e0', 'G11B', 'center', 8); return; }
     if (k === 3) {   // 좀비 → 프로스트바이트, 얼음덩이 던지기 (보는 방향 = 왼쪽 앞)
       const sw = u > 0.45, rise = sw ? ease(clamp((u - 0.45) / 0.35)) : 0;
       snowStage(t, (y0) => mob3(sw ? 'frost' : 'zombie', W / 2, y0 + (sw ? 280 * (1 - rise) : ease(clamp(u / 0.45)) * 280), 540, {armR: sw ? throwArm(u - 1.0) : undefined}));
@@ -2020,13 +2020,16 @@ const SC = {
     if (u > 0.7) bigX(W / 2 + 290, 470, clamp((u - 0.7) / 0.2));
     bigWord('변신 X', u - 0.6, '#ff6b5a');
   },
-  vreal(t, d) {   // 깊은 눈에 빠짐 → 설피(마인크래프트 아이템처럼 그린 그림)를 신고 눈 위를 걸음
+  vreal(t, d) {   // 깊은 눈에 빠짐 → 게임의 가죽 장화 = 현실의 설피 (운영자 2026-12-09 '설피 신은 장면 부자연스러우니 대체')
     bg(); const [k, u] = cut(t, d, 2);
     if (k === 0) { snowStage(t, (y0) => mob3('steve', W / 2, y0 + ease(clamp((u - 0.2) / 0.8)) * 260, 540, {walk: u < 0.3 ? u * 9 : undefined})); return; }
-    const walk = clamp((u - 0.9) / 1.4), x = lerp(SURF, 300, walk);
-    if (u > 0.85) snowStage(t, (y0) => { mob3('steve', x, y0 - 14, 540, {walk: u * 9}); shoeUnder(x, y0 - 6); }); else snowStage(t, () => {});
-    const q = back(u / 0.3) * (1 - ease(clamp((u - 0.8) / 0.25))); if (q > 0) { ctx.imageSmoothingEnabled = false; ctx.drawImage(SHOE, W / 2 - 150 * q, 450 - 150 * q, 300 * q, 300 * q); }   // 아이템처럼 먼저 크게 보여 주고 사라짐
-    bigWord('설피', u - 0.15, '#e0b070');
+    const q1 = back(u / 0.3), qe = back((u - 0.35) / 0.25), q2 = back((u - 0.55) / 0.3), y = 640;
+    ctx.imageSmoothingEnabled = false;
+    if (q1 > 0) { ctx.drawImage(IMG.lboots, W / 2 - 270 - 130 * q1, y - 130 * q1, 260 * q1, 260 * q1); text('가죽 장화', W / 2 - 270, y + 200, 52, '#e0a070', 'G11B', 'center', 8); }
+    if (qe > 0) text('=', W / 2, y + 40, 130 * qe, '#fff', 'G14', 'center', 12);
+    if (q2 > 0) { ctx.drawImage(SHOE, W / 2 + 270 - 140 * q2, y - 140 * q2, 280 * q2, 280 * q2); text('설피', W / 2 + 270, y + 200, 52, '#e0b070', 'G11B', 'center', 8); }
+    text('게임', W / 2 - 270, y - 190, 44, '#9aa3b2', 'G11B', 'center', 6); text('현실', W / 2 + 270, y - 190, 44, '#9aa3b2', 'G11B', 'center', 6);
+    bigWord('설피', u - 0.55, '#e0b070');
   },
   follow(t, d) {
     bg('#07070a', '#0d0d12', 0.02);
@@ -2247,7 +2250,7 @@ function workSign(cx, cy, s) {   // 공사장 표지판 (우리 픽셀 그림): 
   ctx.restore();
   ctx.fillStyle = '#000'; ctx.fillRect(cx - s * 0.04, cy - s * 0.28, s * 0.08, s * 0.34); ctx.fillRect(cx - s * 0.04, cy + s * 0.12, s * 0.08, s * 0.08);
 }
-function mob3(skin, cx, footY, h, o = {}) { h *= 0.88; if (footY <= SURF + 2) groundShadow(cx, footY, h * 0.22); MOB3D.draw(ctx, Object.assign({skin, cx, footY, h}, o)); }
+function mob3(skin, cx, footY, h, o = {}) { h *= 0.78; if (footY <= SURF + 2) groundShadow(cx, footY, h * 0.22); MOB3D.draw(ctx, Object.assign({skin, cx, footY, h}, o)); }
 function throwArm(u) { if (u < 0) return -Math.PI / 2; if (u < 0.25) return lerp(-Math.PI / 2, -Math.PI * 0.95, ease(u / 0.25)); if (u < 0.4) return lerp(-Math.PI * 0.95, -Math.PI * 0.35, ease((u - 0.25) / 0.15)); return lerp(-Math.PI * 0.35, -Math.PI / 2, clamp((u - 0.4) / 0.4)); }
 function iceBall(u) {   // 프로스트바이트 오른손에서 왼쪽 앞으로 (점점 커지며 다가옴)
   if (u < 0 || u > 0.7) return; const q = u / 0.7, x = lerp(W / 2 - 70, 140, q), y = lerp(SURF - 330, SURF - 180, q) - Math.sin(q * Math.PI) * 90, s = lerp(60, 230, q * q);
@@ -2265,15 +2268,15 @@ function shoeUnder(cx, y) {   // 발밑 설피 (옆에서 본 납작한 모양)
   ctx.save(); ctx.translate(cx, y); ctx.scale(1, 0.28); ctx.rotate(Math.PI / 2); ctx.imageSmoothingEnabled = false; ctx.drawImage(SHOE, -110, -110, 220, 220); ctx.restore();
 }
 function cut(t, d, n) { let k = 0; for (let i = 1; i < n; i++) if (t >= subAt(i, d * i / n)) k = i; return [k, t - (k ? subAt(k, d * k / n) : 0)]; }   // 지금 몇 번째 자막 컷인지, 그 컷 안의 시간
-function bigWord(w, u, col = '#fff', y = 190) {   // 가운데 큰 명사 글자: 커지며 들어오고 잠깐 색이 갈라졌다 자리 잡음
+function bigWord(w, u, col = '#fff', y = 290) {   // 가운데 큰 명사 글자: 커지며 들어오고 잠깐 색이 갈라졌다 자리 잡음
   if (u <= 0) return; const q = clamp(u / 0.18), z = lerp(1.5, 1, ease(q)), sz = w.length > 6 ? 110 : 140;
   ctx.save(); ctx.translate(W / 2, y); ctx.scale(z, z); ctx.globalAlpha = q;
   if (u < 0.35) { const o = (1 - u / 0.35) * 14; text(w, -o, 0, sz, '#ff2a6a', 'G14', 'center', 0); text(w, o, 0, sz, '#2ad4ff', 'G14', 'center', 0); }
   text(w, 0, 0, sz, col, 'G14', 'center', 16); ctx.restore();
 }
-const SURF = 680;   // 눈 지형 윗면(몹이 서는 줄) 높이
+const SURF = 770;   // 그림 전체를 화면 가운데 쪽으로 (운영자 2026-12-09)   // 눈 지형 윗면(몹이 서는 줄) 높이
 function snowStage(t, drawMob) {   // 가루눈 블록을 깐 작은 지형 (지형 편처럼 아이소메트릭, 운영자 2026-12-09 '3D 지형 잘 만들었잖아')
-  const n = 7, S = 140, k = S / 268, D = 6, ox = W / 2, oy = SURF - (D + 1) * 66.5 * k;
+  const n = 7, S = 115, k = S / 268, D = 6, ox = W / 2, oy = SURF - (D + 1) * 66.5 * k;
   const cells = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) cells.push([i, j]);
   const hi = (i, j) => (i + j <= 1) || (i === 0 && j === 2) || (i === 2 && j === 0);   // 뒤쪽 모서리는 한 칸 높게 (지형 느낌)
   const draw = (i, j) => { cube(IMG.snowb, i, j, -1, S, ox, oy); cube(IMG.powder, i, j, 0, S, ox, oy); if (hi(i, j)) cube(IMG.snowb, i, j, 1, S, ox, oy); };
@@ -2308,7 +2311,7 @@ function toast(t1, t2, u) {   // 발전 과제 알림 (게임 UI 느낌)
   ctx.imageSmoothingEnabled = false; ctx.drawImage(IMG.lboots, x + 25, y + 25, 100, 100);
   text(t1, x + 150, y + 65, 44, '#ffff55', 'G11B', 'left', 0); text(t2, x + 150, y + 122, 46, '#fff', 'G11B', 'left', 0);
 }
-function stamp(w, u, col) { const q = back(u / 0.25); if (q <= 0) return; ctx.save(); ctx.translate(W / 2, 470); ctx.rotate(-0.08); ctx.scale(1 + (1 - q) * 1.5, 1 + (1 - q) * 1.5); ctx.strokeStyle = col; ctx.lineWidth = 14; ctx.strokeRect(-380, -100, 760, 200); text(w, 0, 40, 110, col, 'G14', 'center', 12); ctx.restore(); if (u < 0.12) flash('rgba(127,212,255,0.25)'); }
+function stamp(w, u, col) { const q = back(u / 0.25); if (q <= 0) return; ctx.save(); ctx.translate(W / 2, 560); ctx.rotate(-0.08); ctx.scale(1 + (1 - q) * 1.5, 1 + (1 - q) * 1.5); ctx.strokeStyle = col; ctx.lineWidth = 14; ctx.strokeRect(-380, -100, 760, 200); text(w, 0, 40, 110, col, 'G14', 'center', 12); ctx.restore(); if (u < 0.12) flash('rgba(127,212,255,0.25)'); }
 function bootLeg(cx, footY, shoe) {   // 사람 다리와 신발 (우리 픽셀 그림), shoe = 설피
   ctx.fillStyle = '#3b4a6b'; ctx.fillRect(cx - 45, footY - 420, 90, 360);
   ctx.fillStyle = '#5a3a22'; ctx.fillRect(cx - 55, footY - 70, 130, 70);
