@@ -1,0 +1,3 @@
+2026-12-09T14:47:50.550155+00:00
+POST 17841473813914582/media 실패 (401): Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.
+---
