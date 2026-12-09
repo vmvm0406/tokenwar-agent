@@ -1965,7 +1965,7 @@ const SC = {
       const isF = u > 1.0, sink = isF ? 330 * (1 - pop) : sinkIn;
       snowStage(t, (y0) => mob3(isF ? 'frost' : 'zombie', W / 2, y0 + sink, 540, {walk: isF ? undefined : u * 8, armR: isF ? throwArm(u - 1.6) : undefined}));
       if (u > 0.98 && u < 1.1) flash('rgba(200,235,255,0.7)');
-      if (isF) puff(W / 2, 760, (u - 1.0) / 0.6);
+      if (isF) puff(W / 2, SURF, (u - 1.0) / 0.6);
       iceBall(u - 1.75);
       if (isF) bigWord('새로운 몬스터', u - 1.05, '#9fd8ff');
       return;
@@ -1977,8 +1977,8 @@ const SC = {
     bg(); const [k, u] = cut(t, d, 3);
     if (k === 0) { const q = back(u / 0.3); texCube(IMG.ptex, W / 2 - 200, 330, 260 * q); text('2021', W / 2 + 170, 520, 110, '#cfd6e0', 'G14', 'center', 12); bigWord('1.17', u - 0.2, '#ffe45c'); return; }
     if (k === 1) {
-      snowStage(t, (y0) => mob3('steve', lerp(760, 470, clamp(u / 2.2)), y0 + 200, 540, {walk: u * 3}));
-      ctx.fillStyle = 'rgba(200,230,255,0.5)'; for (let i = 0; i < 6; i++) { const yy = 330 + i * 60, xx = 760 + ((u * 60 + i * 37) % 140); ctx.fillRect(snap(xx), yy, 70, 8); }
+      snowStage(t, (y0) => mob3('steve', lerp(SURF, 470, clamp(u / 2.2)), y0 + 200, 540, {walk: u * 3}));
+      ctx.fillStyle = 'rgba(200,230,255,0.5)'; for (let i = 0; i < 6; i++) { const yy = 330 + i * 60, xx = SURF + ((u * 60 + i * 37) % 140); ctx.fillRect(snap(xx), yy, 70, 8); }
       bigWord('이동 속도 ↓', u - 0.1, '#e8f4ff'); return;
     }
     snowStage(t, (y0) => mob3('steve', W / 2 + Math.sin(u * 40) * 4 * clamp(u), y0 + 230, 540, {}));
@@ -1995,13 +1995,13 @@ const SC = {
       bigWord('가죽 갑옷', u - 0.6, '#e0a070'); return;
     }
     const walk = clamp(u / 2.0);   // 가죽 장화를 신으면 눈 위를 걸어감
-    snowStage(t, (y0) => mob3('steve', lerp(880, 200, walk), y0, 540, {walk: u * 9, armor: 'full'}));
+    snowStage(t, (y0) => mob3('steve', lerp(700, 380, walk), y0, 540, {walk: u * 9, armor: 'full'}));
     if (u < 0.9) bigWord('가죽 장화', u - 0.15, '#e0a070'); else toast('발전 과제 달성!', '토끼처럼 가볍게', u - 0.9);
   },
   vupd(t, d) {
     bg(); const [k, u] = cut(t, d, 6);
     if (k === 0) { snowStage(t, (y0) => mob3('skeleton', W / 2, y0 + ease(clamp(u / 0.9)) * 250, 540, {walk: u < 0.9 ? u * 8 : undefined})); return; }
-    if (k === 1) { const sw = u > 0.35; snowStage(t, (y0) => mob3(sw ? 'stray' : 'skeleton', W / 2 + (u < 0.35 ? Math.sin(u * 60) * 8 : 0), y0 + 250 - (sw ? ease(clamp((u - 0.35) / 0.4)) * 250 : 0), 540, {})); if (u > 0.33 && u < 0.45) flash('rgba(220,240,255,0.6)'); if (sw) puff(W / 2, 760, (u - 0.35) / 0.6); bigWord('스트레이', u - 0.4, '#bcd3e0'); return; }
+    if (k === 1) { const sw = u > 0.35; snowStage(t, (y0) => mob3(sw ? 'stray' : 'skeleton', W / 2 + (u < 0.35 ? Math.sin(u * 60) * 8 : 0), y0 + 250 - (sw ? ease(clamp((u - 0.35) / 0.4)) * 250 : 0), 540, {})); if (u > 0.33 && u < 0.45) flash('rgba(220,240,255,0.6)'); if (sw) puff(W / 2, SURF, (u - 0.35) / 0.6); bigWord('스트레이', u - 0.4, '#bcd3e0'); return; }
     if (k === 2) { stamp('12월 업데이트', u, '#7fd4ff'); text('딥 프리즈 · 26.4', W / 2, 660, 60, '#cfd6e0', 'G11B', 'center', 8); return; }
     if (k === 3) {   // 좀비 → 프로스트바이트, 얼음덩이 던지기 (보는 방향 = 왼쪽 앞)
       const sw = u > 0.45, rise = sw ? ease(clamp((u - 0.45) / 0.35)) : 0;
@@ -2023,9 +2023,9 @@ const SC = {
   vreal(t, d) {   // 깊은 눈에 빠짐 → 설피(마인크래프트 아이템처럼 그린 그림)를 신고 눈 위를 걸음
     bg(); const [k, u] = cut(t, d, 2);
     if (k === 0) { snowStage(t, (y0) => mob3('steve', W / 2, y0 + ease(clamp((u - 0.2) / 0.8)) * 260, 540, {walk: u < 0.3 ? u * 9 : undefined})); return; }
-    const q = back(u / 0.3) * (1 - ease(clamp((u - 0.8) / 0.25))); if (q > 0) { ctx.imageSmoothingEnabled = false; ctx.drawImage(SHOE, W / 2 - 150 * q, 450 - 150 * q, 300 * q, 300 * q); }   // 아이템처럼 먼저 크게 보여 주고 사라짐
-    const walk = clamp((u - 0.9) / 1.4), x = lerp(760, 300, walk);
+    const walk = clamp((u - 0.9) / 1.4), x = lerp(SURF, 300, walk);
     if (u > 0.85) snowStage(t, (y0) => { mob3('steve', x, y0 - 14, 540, {walk: u * 9}); shoeUnder(x, y0 - 6); }); else snowStage(t, () => {});
+    const q = back(u / 0.3) * (1 - ease(clamp((u - 0.8) / 0.25))); if (q > 0) { ctx.imageSmoothingEnabled = false; ctx.drawImage(SHOE, W / 2 - 150 * q, 450 - 150 * q, 300 * q, 300 * q); }   // 아이템처럼 먼저 크게 보여 주고 사라짐
     bigWord('설피', u - 0.15, '#e0b070');
   },
   follow(t, d) {
@@ -2247,10 +2247,10 @@ function workSign(cx, cy, s) {   // 공사장 표지판 (우리 픽셀 그림): 
   ctx.restore();
   ctx.fillStyle = '#000'; ctx.fillRect(cx - s * 0.04, cy - s * 0.28, s * 0.08, s * 0.34); ctx.fillRect(cx - s * 0.04, cy + s * 0.12, s * 0.08, s * 0.08);
 }
-function mob3(skin, cx, footY, h, o = {}) { if (footY <= 762) groundShadow(cx, 760 + (footY - 760), h * 0.26); MOB3D.draw(ctx, Object.assign({skin, cx, footY, h}, o)); }
+function mob3(skin, cx, footY, h, o = {}) { h *= 0.88; if (footY <= SURF + 2) groundShadow(cx, footY, h * 0.22); MOB3D.draw(ctx, Object.assign({skin, cx, footY, h}, o)); }
 function throwArm(u) { if (u < 0) return -Math.PI / 2; if (u < 0.25) return lerp(-Math.PI / 2, -Math.PI * 0.95, ease(u / 0.25)); if (u < 0.4) return lerp(-Math.PI * 0.95, -Math.PI * 0.35, ease((u - 0.25) / 0.15)); return lerp(-Math.PI * 0.35, -Math.PI / 2, clamp((u - 0.4) / 0.4)); }
 function iceBall(u) {   // 프로스트바이트 오른손에서 왼쪽 앞으로 (점점 커지며 다가옴)
-  if (u < 0 || u > 0.7) return; const q = u / 0.7, x = lerp(W / 2 - 60, 140, q), y = lerp(330, 470, q) - Math.sin(q * Math.PI) * 90, s = lerp(60, 230, q * q);
+  if (u < 0 || u > 0.7) return; const q = u / 0.7, x = lerp(W / 2 - 70, 140, q), y = lerp(SURF - 330, SURF - 180, q) - Math.sin(q * Math.PI) * 90, s = lerp(60, 230, q * q);
   ctx.imageSmoothingEnabled = false; ctx.drawImage(IMG.iceball, x - s / 2, y - s / 2, s, s);
   if (q > 0.9) puff(x, y, (q - 0.9) / 0.1, '#bfe3ff');
 }
@@ -2271,26 +2271,25 @@ function bigWord(w, u, col = '#fff', y = 190) {   // 가운데 큰 명사 글자
   if (u < 0.35) { const o = (1 - u / 0.35) * 14; text(w, -o, 0, sz, '#ff2a6a', 'G14', 'center', 0); text(w, o, 0, sz, '#2ad4ff', 'G14', 'center', 0); }
   text(w, 0, 0, sz, col, 'G14', 'center', 16); ctx.restore();
 }
-function snowTop(y0) {   // 눈 바닥 윗면: 뒤로 갈수록 좁아지는 원근 (운영자 2026-12-09 '바닥인 느낌이 없다')
-  ctx.imageSmoothingEnabled = false; const D = 230, rows = 6;
-  for (let r = 0; r < rows; r++) {
-    const f0 = r / rows, f1 = (r + 1) / rows, ya = y0 - D + D * f0 * f0, yb = y0 - D + D * f1 * f1, sc = lerp(0.55, 1, f0), S = 150 * sc;
-    for (let x = W / 2 - S * 8; x < W / 2 + S * 8; x += S) ctx.drawImage(IMG.ptex, x, ya, S, yb - ya + 1);
-  }
-  const g = ctx.createLinearGradient(0, y0 - D, 0, y0); g.addColorStop(0, 'rgba(16,19,24,0.85)'); g.addColorStop(0.5, 'rgba(16,19,24,0.15)'); g.addColorStop(1, 'rgba(16,19,24,0)');
-  ctx.fillStyle = g; ctx.fillRect(-200, y0 - D - 2, W + 400, D + 4);
-}
-function snowRow(y0) {   // 앞면 (블록 옆면처럼 조금 어둡게)
-  const S = 150; ctx.imageSmoothingEnabled = false;
-  for (let x = -S; x < W + S; x += S) { ctx.drawImage(IMG.ptex, x, y0, S, S); ctx.drawImage(IMG.ptex, x, y0 + S, S, S); }
-  ctx.fillStyle = 'rgba(30,40,60,0.22)'; ctx.fillRect(-S, y0, W + 2 * S, S); ctx.fillStyle = 'rgba(30,40,60,0.36)'; ctx.fillRect(-S, y0 + S, W + 2 * S, S);
-  ctx.fillStyle = '#ffffff'; ctx.fillRect(-S, y0 - 3, W + 2 * S, 6);
-}
-function groundShadow(x, y0, w = 150) { ctx.fillStyle = 'rgba(40,60,90,0.28)'; ctx.beginPath(); ctx.ellipse(x, y0 - 18, w, 22, 0, 0, 6.283); ctx.fill(); }
-function snowStage(t, drawMob, holeX) {   // 눈 바닥(윗면 원근 + 앞면): 몹을 그리고 앞면이 빠진 아래쪽을 가림
-  const y0 = 760; snowTop(y0); drawMob(y0); snowRow(y0);
+const SURF = 680;   // 눈 지형 윗면(몹이 서는 줄) 높이
+function snowStage(t, drawMob) {   // 가루눈 블록을 깐 작은 지형 (지형 편처럼 아이소메트릭, 운영자 2026-12-09 '3D 지형 잘 만들었잖아')
+  const n = 7, S = 140, k = S / 268, D = 6, ox = W / 2, oy = SURF - (D + 1) * 66.5 * k;
+  const cells = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) cells.push([i, j]);
+  const hi = (i, j) => (i + j <= 1) || (i === 0 && j === 2) || (i === 2 && j === 0);   // 뒤쪽 모서리는 한 칸 높게 (지형 느낌)
+  const draw = (i, j) => { cube(IMG.snowb, i, j, -1, S, ox, oy); cube(IMG.powder, i, j, 0, S, ox, oy); if (hi(i, j)) cube(IMG.snowb, i, j, 1, S, ox, oy); };
+  ctx.save(); ctx.shadowBlur = 0;
+  for (let sum = 0; sum <= D; sum++) cells.filter(([i, j]) => i + j === sum).forEach(([i, j]) => draw(i, j));
+  drawMob(SURF);
+  // 몹이 선 줄의 블록 옆면을 다시 그려 빠진 다리를 가림 (윗면 아래쪽만 잘라서)
+  cells.filter(([i, j]) => i + j === D).forEach(([i, j]) => {
+    const cx = ox + (i - j) * 134 * k, top = oy + (i + j) * 66.5 * k;
+    ctx.save(); ctx.beginPath(); ctx.moveTo(cx - 134 * k, top + 66.5 * k); ctx.lineTo(cx, top + 133 * k); ctx.lineTo(cx + 134 * k, top + 66.5 * k); ctx.lineTo(cx + 134 * k, top + 400 * k); ctx.lineTo(cx - 134 * k, top + 400 * k); ctx.closePath(); ctx.clip(); draw(i, j); ctx.restore();
+  });
+  for (let sum = D + 1; sum <= 2 * (n - 1); sum++) cells.filter(([i, j]) => i + j === sum).forEach(([i, j]) => draw(i, j));
+  ctx.restore();
   const R = rnd(3); for (let i = 0; i < 14; i++) { const x = (R() * W + t * 30 * (0.5 + R())) % W, y = (R() * 500 + t * 80 * (0.5 + R())) % 520; ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.fillRect(snap(x), snap(y), 10, 10); }
 }
+function groundShadow(x, y0, w = 150) { ctx.fillStyle = 'rgba(40,60,90,0.28)'; ctx.beginPath(); ctx.ellipse(x, y0 - 4, w, w * 0.3, 0, 0, 6.283); ctx.fill(); }
 function snowStageOne(x, drawMob) { const y0 = 600; drawMob(y0); ctx.save(); ctx.beginPath(); ctx.rect(x - 190, y0, 380, 400); ctx.clip(); snowRow(y0); ctx.restore(); }
 function mob(img, cx, footY, h, bob) { const w = h * img.width / img.height; ctx.imageSmoothingEnabled = false; ctx.drawImage(img, cx - w / 2, footY - h - Math.abs(bob), w, h); }
 function puff(x, y, q, col = '#ffffff') { if (q <= 0 || q >= 1) return; const R = rnd(11); ctx.fillStyle = col; ctx.globalAlpha = 1 - q; for (let i = 0; i < 16; i++) { const a = R() * Math.PI, r = 40 + R() * 200 * ease(q); ctx.fillRect(snap(x + Math.cos(a) * r * (R() > 0.5 ? 1 : -1)), snap(y - Math.sin(a) * r * 0.7), 16, 16); } ctx.globalAlpha = 1; }
