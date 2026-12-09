@@ -2023,10 +2023,9 @@ const SC = {
     bg('#07070a', '#0d0d12', 0.02);
     ctx.save(); ctx.shadowColor = 'rgba(200,230,255,0.45)'; ctx.shadowBlur = 50;
     if (EP && EP.nextBlock === 'terrain') terrain(9, W / 2, 580, 76, false); else if (EP && EP.nextBlock === 'glitch') { texCube(GLITCH, W / 2, 520, 380); } else if (EP && EP.nextBlock === 'gear') { gearPix(W / 2, 640, 300, t * 1.5); } else
-    cube(IMG[(EP && EP.nextBlock) || 'obs'], 0, 0, 0, 440, W / 2, 560, 0.85);
+    cube(IMG[(EP && EP.nextBlock) || 'obs'], 0, 0, 0, 440, W / 2, 560, 1);
     ctx.restore();
     const a = clamp(t / 0.5);
-    ctx.globalAlpha = a; text('팔로우', W / 2, 1040, 64, '#d9d0ff', 'G14', 'center', 10); ctx.globalAlpha = 1;
   },
 };
 
@@ -2285,7 +2284,8 @@ window.renderAt = (idx, t, d, sub, year) => {
   if (name !== 'cover') {   // 그림을 화면 가운데 쪽으로: 아래로 내리고 살짝 줄임 (운영자 2026-11-23 '그림 좀 내리자, 앞으로도 중앙에')
     if (sc && sc.year) { bg(); ctx.beginPath(); ctx.rect(0, BAR_BOTTOM, W, H - BAR_BOTTOM); ctx.clip(); }   // 연도 띠와 절대 안 겹치게
     ctx.translate(W * (1 - STAGE_SC) / 2, STAGE_DY); ctx.scale(STAGE_SC, STAGE_SC);
-    if (EP && EP.punch && t < 0.3) { const z = 1 + 0.14 * (1 - ease(t / 0.3)); ctx.translate(W / 2, 600); ctx.scale(z, z); ctx.translate(-W / 2, -600); }   // 장면 전환: 살짝 당겨 들어오기 (운영자 2026-11-24 '장면 전환 지루하지 않게')
+    if (EP && EP.punch && t < 0.3 && name !== 'follow') {   // 팔로우 장면은 예고 블록이 그대로 이어지게 (운영자 2026-12-09 '블록이 한 번 더 등장하는 느낌 제외')
+     const z = 1 + 0.14 * (1 - ease(t / 0.3)); ctx.translate(W / 2, 600); ctx.scale(z, z); ctx.translate(-W / 2, -600); }   // 장면 전환: 살짝 당겨 들어오기 (운영자 2026-11-24 '장면 전환 지루하지 않게')
   }
   window.FLASHC = null;
   SC[name](t, d);
