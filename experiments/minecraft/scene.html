@@ -17,7 +17,8 @@ const IMG = {};
 const NAMES = {gear: 'gear', skel: 'powder_ref/skel', stray: 'powder_ref/stray', husk: 'powder_ref/husk', drowned: 'powder_ref/drowned', frostm: 'powder_ref/frost', iceball: 'powder_ref/iceball', lboots: 'powder_ref/lboots', ltunic: 'powder_ref/ltunic', soul: 'powder_ref/soul', snowb: 'powder_ref/snow', steve5: 'powder_ref/steve', zomb5: 'powder_ref/zombie', mtex: 'glitch_ref/missingtex', powder: 'glitch_ref/powder', ptex: 'glitch_ref/powder_tex', dtex: 'glitch_ref/dirt_tex', stex: 'glitch_ref/stone_tex', wtex: 'glitch_ref/planks_tex', sntex: 'glitch_ref/sand_tex', g0: 'gear_ref/Gear_0_(texture)_JE1', g1: 'gear_ref/Gear_1_(texture)_JE1', gshot1: 'gear_ref/Gears', gshot2: 'gear_ref/Gears_Water_and_Lava_(Indev_0.31)', gshotc: 'gear_ref/Gears_on_cobblestone', cob1: 'gear_ref/Cobblestone_(texture)_JE1', rdust: 'gear_ref/Redstone_Dust_JE1_BE1', pascal: 'gear_ref/pascaline', sp1: 'Sponge_JE1_BE1', sp2: 'Sponge_JE2_BE2', sp3: 'Sponge_JE3_BE3', wet: 'Wet_Sponge_JE2_BE2', water: 'Water_JE16',
   grass: 'Grass_Block_JE7_BE6', obs: 'Obsidian_JE3_BE2', furnace: 'Furnace_JE4', nether: 'Netherrack_JE4_BE2',
   pris: 'Prismarine_JE2_BE2', sand: 'Sand_JE5_BE3', tnt: 'TNT_JE3_BE2', eg: 'Elder_Guardian_JE2_BE2', cobble: 'Cobblestone_JE5_BE3', lava: 'Lava_JE19', pick: 'Diamond_Pickaxe_JE3_BE3', gun: 'Gunpowder_JE2_BE2', sstone: 'Sandstone_JE6_BE3', plate: 'Stone_Pressure_Plate_JE5_BE2', bedrock: 'Bedrock_JE2_BE2', farmland: 'Farmland_JE4_BE6', seeds: 'Wheat_Seeds_JE1_BE1', dirt: 'Dirt_JE2_BE2', stone: 'Stone_JE5_BE3', steve: 'Steve_classic_JE6', nrc: 'Nether_Reactor_Core_BE1', nrc2: 'Nether_Reactor_Core_BE2', nrci: 'Initialized_Nether_Reactor_Core_BE1', nrcf: 'Finished_Nether_Reactor_Core_BE1', gold: 'Block_of_Gold_JE6_BE3', glow: 'Glowstone_Dust_JE2_BE2', quartz: 'Nether_Quartz_JE2_BE2', iron: 'Iron_Ingot_JE3_BE2', dia: 'Diamond_JE3_BE3', soulsand: 'Soul_Sand_JE2_BE2', pig: 'Zombified_Piglin_JE2', skull: 'Wither_Skeleton_Skull_(S)_JE2', wither: 'Wither_JE2_BE2', sfire: 'Soul_Fire_BE', fire: 'Fire_JE7', sculk: 'Sculk_JE1_BE1', bubble: 'Bubble_Column_JE1_BE1', sstex: 'Soul_Sand_(texture)_JE2_BE2', zombie: 'Zombie_JE5_BE2', warden: 'Warden_JE1_BE1', catalyst: 'Sculk_Catalyst_JE1', shrieker: 'Sculk_Shrieker_JE1_BE2', hoe: 'Diamond_Hoe_JE3_BE3', rdeep: 'Reinforced_Deepslate_JE1_BE1', deepslate: 'Deepslate_JE2', xp: 'Experience_Orb_Value_3-6', vault: 'Vault_JE6_BE5', npick: 'Netherite_Pickaxe_JE3_BE2', dragon: 'Ender_Dragon_JE1_BE1', piston: 'Piston_(U)_JE4', torch: 'Redstone_Torch_JE5', sign: 'Oak_Sign_(12)_JE5', endstone: 'End_Stone_JE3_BE2', honey: 'Honeycomb_JE2_BE2', cslab: 'Exposed_Cut_Copper_Slab_JE1_BE1'};
-window.ready = Promise.all([
+window.mob3dReady = new Promise(r => window.__mob3dDone = r);   // 3D 블록 인형 (mobs3d.js)
+window.ready = Promise.all([window.mob3dReady, 
   ...Object.entries(NAMES).map(([k, n]) => new Promise(r => { const i = new Image(); i.onload = r; i.src = `assets/blocks/${n}.png`; IMG[k] = i; })),
   document.fonts.load('80px G14'), document.fonts.load('66px G11B')]);
 
@@ -1956,67 +1957,73 @@ const SC = {
     if (late) glitchCube(W / 2 + 300, 600, 140 * clamp(u / 0.4), u, 0.1);
     text(late ? '멀리서도 눈에 띔' : '형광 주황 표지판', W / 2, LY, 80, '#cfd6e0', 'G14', 'center', 12);
   },
-  // ---------- 가루눈 편 (운영자 2026-12-09): 자막 한 줄마다 컷, 가운데 큰 명사 글자 (레퍼런스 @malang_tellme 템포) ----------
-  vhook(t, d) {
+  // ---------- 가루눈 편 (운영자 2026-12-09): 자막 한 줄마다 컷, 가운데 큰 명사 글자, 몹은 3D 블록 인형(mobs3d.js) ----------
+  vhook(t, d) {   // 훅: 좀비가 빠졌다가 프로스트바이트로 튀어나와 얼음덩이를 던짐 (0~2초)
     bg(); const [k, u] = cut(t, d, 2);
-    if (k === 0) {   // 눈밭을 걷다 한 칸에서 쑥
-      const walk = clamp(u / 1.1), x = lerp(170, W / 2, walk), sink = u > 1.1 ? ease((u - 1.1) / 0.5) * 280 : 0;
-      snowStage(t, (y0) => mob(IMG.steve5, x, y0 + sink * 0.9, 520, walk < 1 ? Math.sin(u * 14) * 8 : 0), sink > 0 ? W / 2 : null);
-      if (u > 1.1) puff(W / 2, 760, (u - 1.1) / 0.6);
+    if (k === 0) {
+      const sinkIn = ease(clamp((u - 0.15) / 0.55)) * 330, pop = u > 1.05 ? ease(clamp((u - 1.05) / 0.35)) : 0;
+      const isF = u > 1.0, sink = isF ? 330 * (1 - pop) : sinkIn;
+      snowStage(t, (y0) => mob3(isF ? 'frost' : 'zombie', W / 2, y0 + sink, 540, {walk: isF ? undefined : u * 8, armR: isF ? throwArm(u - 1.6) : undefined}));
+      if (u > 0.98 && u < 1.1) flash('rgba(200,235,255,0.7)');
+      if (isF) puff(W / 2, 760, (u - 1.0) / 0.6);
+      iceBall(u - 1.75);
+      if (isF) bigWord('새로운 몬스터', u - 1.05, '#9fd8ff');
       return;
     }
-    const q = back(u / 0.35); texCube(IMG.ptex, W / 2, 160, 400 * q);
-    bigWord('가루눈', u - 0.15, '#e8f4ff');
+    const q = back(u / 0.35); texCube(IMG.ptex, W / 2, 330, 400 * q);
+    bigWord('가루눈', u - 0.1, '#e8f4ff');
   },
   vbasic(t, d) {
     bg(); const [k, u] = cut(t, d, 3);
-    if (k === 0) { const q = back(u / 0.3); texCube(IMG.ptex, W / 2 - 200, 230, 260 * q); text('2021', W / 2 + 170, 420, 110, '#cfd6e0', 'G14', 'center', 12); bigWord('1.17', u - 0.2, '#ffe45c'); return; }
+    if (k === 0) { const q = back(u / 0.3); texCube(IMG.ptex, W / 2 - 200, 330, 260 * q); text('2021', W / 2 + 170, 520, 110, '#cfd6e0', 'G14', 'center', 12); bigWord('1.17', u - 0.2, '#ffe45c'); return; }
     if (k === 1) {
-      snowStage(t, (y0) => mob(IMG.steve5, W / 2, y0 + 120 + Math.min(1, u / 2) * 40, 520, 0), W / 2);
-      ctx.fillStyle = 'rgba(200,230,255,0.5)'; for (let i = 0; i < 6; i++) { const yy = 260 + i * 60, xx = W / 2 + 200 + ((u * 90 + i * 37) % 140); ctx.fillRect(snap(xx), yy, 70, 8); }
+      snowStage(t, (y0) => mob3('steve', lerp(760, 470, clamp(u / 2.2)), y0 + 200, 540, {walk: u * 3}));
+      ctx.fillStyle = 'rgba(200,230,255,0.5)'; for (let i = 0; i < 6; i++) { const yy = 330 + i * 60, xx = 760 + ((u * 60 + i * 37) % 140); ctx.fillRect(snap(xx), yy, 70, 8); }
       bigWord('이동 속도 ↓', u - 0.1, '#e8f4ff'); return;
     }
-    snowStage(t, (y0) => mob(IMG.steve5, W / 2 + Math.sin(u * 40) * 4, y0 + 230, 520, 0), W / 2);
-    frost(clamp(u / 1.2)); hearts(W / 2, 140, clamp((u - 0.3) / 1.0));
+    snowStage(t, (y0) => mob3('steve', W / 2 + Math.sin(u * 40) * 4 * clamp(u), y0 + 230, 540, {}));
+    frost(clamp(u / 1.2)); hearts(W / 2, 330, clamp((u - 0.3) / 1.0));
     bigWord('얼어붙음', u - 0.5, '#9fd8ff');
   },
   vleather(t, d) {
     bg(); const [k, u] = cut(t, d, 2);
-    if (k === 0) {
-      snowStage(t, (y0) => mob(IMG.steve5, W / 2, y0 + 230, 520, 0), W / 2);
-      frost(clamp(1 - (u - 0.6) / 0.5)); itemFly(IMG.ltunic, W / 2, 520, u, 220);
-      bigWord('가죽 갑옷', u - 0.2, '#e0a070'); return;
+    if (k === 0) {   // 서리 낀 스티브에게 가죽 갑옷이 입혀지면 서리가 걷힘
+      const on = u > 0.55;
+      snowStage(t, (y0) => mob3('steve', W / 2, y0 + 230, 540, {armor: on ? 'helmet,chest,legs' : null}));
+      if (u > 0.5 && u < 0.62) flash('rgba(255,220,180,0.35)');
+      frost(on ? clamp(1 - (u - 0.55) / 0.5) : 1);
+      bigWord('가죽 갑옷', u - 0.6, '#e0a070'); return;
     }
-    const walk = clamp(u / 1.6); snowStage(t, (y0) => mob(IMG.steve5, lerp(200, 880, walk), y0, 520, Math.sin(u * 14) * 8), null);
-    itemFly(IMG.lboots, W / 2 + 330, 520, u, 180);
-    if (u < 0.9) bigWord('가죽 장화', u - 0.2, '#e0a070'); else toast('발전 과제 달성!', '토끼처럼 가볍게', u - 0.9);
+    const walk = clamp(u / 2.0);   // 가죽 장화를 신으면 눈 위를 걸어감
+    snowStage(t, (y0) => mob3('steve', lerp(880, 200, walk), y0, 540, {walk: u * 9, armor: 'full'}));
+    if (u < 0.9) bigWord('가죽 장화', u - 0.15, '#e0a070'); else toast('발전 과제 달성!', '토끼처럼 가볍게', u - 0.9);
   },
   vupd(t, d) {
-    bg(); const [k, u] = cut(t, d, 7);
-    if (k === 0) { snowStage(t, (y0) => mob(IMG.skel, W / 2, y0 + ease(u / 0.8) * 240, 560, 0), W / 2); return; }
-    if (k === 1) { const sw = u > 0.35; snowStage(t, (y0) => mob(sw ? IMG.stray : IMG.skel, W / 2 + (u < 0.35 ? Math.sin(u * 60) * 8 : 0), y0 + 240, 560, 0), W / 2); if (u > 0.33 && u < 0.45) flash('rgba(220,240,255,0.6)'); if (sw) puff(W / 2, 600, (u - 0.35) / 0.6); bigWord('스트레이', u - 0.4, '#bcd3e0'); return; }
+    bg(); const [k, u] = cut(t, d, 6);
+    if (k === 0) { snowStage(t, (y0) => mob3('skeleton', W / 2, y0 + ease(clamp(u / 0.9)) * 250, 540, {walk: u < 0.9 ? u * 8 : undefined})); return; }
+    if (k === 1) { const sw = u > 0.35; snowStage(t, (y0) => mob3(sw ? 'stray' : 'skeleton', W / 2 + (u < 0.35 ? Math.sin(u * 60) * 8 : 0), y0 + 250 - (sw ? ease(clamp((u - 0.35) / 0.4)) * 250 : 0), 540, {})); if (u > 0.33 && u < 0.45) flash('rgba(220,240,255,0.6)'); if (sw) puff(W / 2, 760, (u - 0.35) / 0.6); bigWord('스트레이', u - 0.4, '#bcd3e0'); return; }
     if (k === 2) { stamp('12월 업데이트', u, '#7fd4ff'); text('딥 프리즈 · 26.4', W / 2, 660, 60, '#cfd6e0', 'G11B', 'center', 8); return; }
-    if (k === 3) { snowStage(t, (y0) => mob(IMG.zomb5, W / 2, y0 + ease(u / 0.8) * 240, 540, 0), W / 2); return; }
+    if (k === 3) {   // 좀비 → 프로스트바이트, 얼음덩이 던지기 (보는 방향 = 왼쪽 앞)
+      const sw = u > 0.45, rise = sw ? ease(clamp((u - 0.45) / 0.35)) : 0;
+      snowStage(t, (y0) => mob3(sw ? 'frost' : 'zombie', W / 2, y0 + (sw ? 280 * (1 - rise) : ease(clamp(u / 0.45)) * 280), 540, {armR: sw ? throwArm(u - 1.0) : undefined}));
+      if (u > 0.43 && u < 0.55) flash('rgba(200,235,255,0.6)');
+      iceBall(u - 1.15);
+      bigWord('프로스트바이트', u - 0.5, '#9fd8ff'); return;
+    }
     if (k === 4) {
-      const sw = u > 0.3; snowStage(t, (y0) => mob(sw ? IMG.frostm : IMG.zomb5, W / 2 - (sw ? ease((u - 0.3) / 0.4) * 200 : 0), y0 + 240 - (sw ? ease((u - 0.3) / 0.4) * 200 : 0), 540, 0), W / 2);
-      if (u > 0.28 && u < 0.4) flash('rgba(220,240,255,0.6)');
-      if (u > 0.9) { const q = (u - 0.9) % 0.9 / 0.9, bx = lerp(W / 2 - 120, W / 2 + 400, q), by = 420 - Math.sin(q * Math.PI) * 140; ctx.imageSmoothingEnabled = false; ctx.drawImage(IMG.iceball, bx - 50, by - 50, 100, 100); }
-      bigWord('프로스트바이트', u - 0.4, '#9fd8ff'); return;
+      const sw = u > 0.7;
+      snowStage(t, (y0) => [['husk', W / 2 - 230], ['drowned', W / 2 + 230]].forEach(([sk, x]) => mob3(sw ? 'zombie' : sk, x, y0 + 200, 470, {})));
+      if (u > 0.68 && u < 0.8) flash('rgba(255,255,255,0.45)');
+      bigWord(sw ? '좀비' : '허스크 · 드라운드', u - (sw ? 0.7 : 0.05), sw ? '#7fbf5a' : '#cfc39a'); return;
     }
-    if (k === 5) {
-      const sw = u > 0.6; snowStage(t, (y0) => [[IMG.husk, W / 2 - 220], [IMG.drowned, W / 2 + 220]].forEach(([im, x]) => mob(sw ? IMG.zomb5 : im, x, y0 + 160, 470, 0)), null);
-      if (u > 0.58 && u < 0.7) flash('rgba(255,255,255,0.45)');
-      bigWord(sw ? '좀비' : '허스크 · 드라운드', u - (sw ? 0.6 : 0.05), sw ? '#7fbf5a' : '#cfc39a'); return;
-    }
-    snowStage(t, (y0) => mob(IMG.zomb5, W / 2, y0 + 220, 540, 0), W / 2);
-    itemFly(IMG.ltunic, W / 2, 520, u, 190);
-    if (u > 0.7) bigX(W / 2 + 280, 520, clamp((u - 0.7) / 0.2));
+    snowStage(t, (y0) => mob3('zombie', W / 2, y0 + 220, 540, {armor: 'helmet,chest'}));
+    if (u > 0.7) bigX(W / 2 + 290, 470, clamp((u - 0.7) / 0.2));
     bigWord('변신 X', u - 0.6, '#ff6b5a');
   },
   vreal(t, d) {
     bg(); const [k, u] = cut(t, d, 2);
-    if (k === 0) { snowStage(t, (y0) => bootLeg(W / 2, y0 + ease(u / 0.8) * 160, false), W / 2); return; }
-    const walk = clamp(u / 1.6); snowStage(t, (y0) => bootLeg(lerp(250, 830, walk), y0 + Math.abs(Math.sin(u * 7)) * -10, true), null);
+    if (k === 0) { snowStage(t, (y0) => bootLeg(W / 2, y0 + ease(clamp(u / 0.8)) * 160, false), W / 2); return; }
+    const walk = clamp(u / 1.6); snowStage(t, (y0) => bootLeg(lerp(830, 250, walk), y0 + Math.abs(Math.sin(u * 7)) * -10, true), null);
     bigWord('설피', u - 0.3, '#e0b070');
   },
   follow(t, d) {
@@ -2238,6 +2245,13 @@ function workSign(cx, cy, s) {   // 공사장 표지판 (우리 픽셀 그림): 
   ctx.restore();
   ctx.fillStyle = '#000'; ctx.fillRect(cx - s * 0.04, cy - s * 0.28, s * 0.08, s * 0.34); ctx.fillRect(cx - s * 0.04, cy + s * 0.12, s * 0.08, s * 0.08);
 }
+function mob3(skin, cx, footY, h, o = {}) { MOB3D.draw(ctx, Object.assign({skin, cx, footY, h}, o)); }
+function throwArm(u) { if (u < 0) return -Math.PI / 2; if (u < 0.25) return lerp(-Math.PI / 2, -Math.PI * 0.95, ease(u / 0.25)); if (u < 0.4) return lerp(-Math.PI * 0.95, -Math.PI * 0.35, ease((u - 0.25) / 0.15)); return lerp(-Math.PI * 0.35, -Math.PI / 2, clamp((u - 0.4) / 0.4)); }
+function iceBall(u) {   // 프로스트바이트 오른손에서 왼쪽 앞으로 (점점 커지며 다가옴)
+  if (u < 0 || u > 0.7) return; const q = u / 0.7, x = lerp(W / 2 - 60, 140, q), y = lerp(330, 470, q) - Math.sin(q * Math.PI) * 90, s = lerp(60, 230, q * q);
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(IMG.iceball, x - s / 2, y - s / 2, s, s);
+  if (q > 0.9) puff(x, y, (q - 0.9) / 0.1, '#bfe3ff');
+}
 function cut(t, d, n) { let k = 0; for (let i = 1; i < n; i++) if (t >= subAt(i, d * i / n)) k = i; return [k, t - (k ? subAt(k, d * k / n) : 0)]; }   // 지금 몇 번째 자막 컷인지, 그 컷 안의 시간
 function bigWord(w, u, col = '#fff', y = 190) {   // 가운데 큰 명사 글자: 커지며 들어오고 잠깐 색이 갈라졌다 자리 잡음
   if (u <= 0) return; const q = clamp(u / 0.18), z = lerp(1.5, 1, ease(q)), sz = w.length > 6 ? 110 : 140;
@@ -2306,4 +2320,5 @@ window.renderTimeline = (T) => {
     acc += s.d;
   }
 };
-</script></body></html>
+</script>
+<script type="module" src="mobs3d.js"></script></body></html>

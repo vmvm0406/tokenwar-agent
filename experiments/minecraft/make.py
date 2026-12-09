@@ -178,10 +178,10 @@ CUES = {
     "wchunk": [(0.2, "pop"), ("s1", "mc:Grass_dig1@0.4"), ("s1+0.6", "mc:Grass_dig1@0.4"), ("s1+1.2", "mc:Grass_dig1@0.4")],
     "wreal": [(0.2, "mc:Click@0.3"), ("s1+0.6", "whoosh"), ("s2", "mc:Bell_use1@0.5~1.5")],
     # 구리 반 블록 편 (운영자 2026-11-25)
-    "vhook": [(1.1, "whoosh"), ("s1", "pop")],
+    "vhook": [(0.2, "whoosh"), (1.0, "boom"), (1.75, "whoosh"), ("s1", "pop")],
     "vbasic": [(0.1, "pop"), ("s1", "whoosh"), ("s2", "crack")],
-    "vleather": [(0.1, "pop"), ("s1", "pop"), ("s1+0.8", "mc:Click@0.3")],
-    "vupd": [(0.1, "whoosh"), ("s1+0.33", "boom"), ("s2", "slap"), ("s3", "whoosh"), ("s4+0.28", "boom"), ("s5+0.58", "pop"), ("s6+0.7", "slap")],
+    "vleather": [(0.55, "pop"), ("s1", "pop"), ("s1+0.9", "mc:Click@0.3")],
+    "vupd": [(0.1, "whoosh"), ("s1+0.33", "boom"), ("s2", "slap"), ("s3+0.43", "boom"), ("s3+1.15", "whoosh"), ("s4+0.68", "pop"), ("s5+0.7", "slap")],
     "vreal": [(0.1, "whoosh"), ("s1", "pop")],
     "zhook": [(0.1, "whoosh"), ("s1", "boom"), ("s1+0.35", "slap")],
     "zwhat": [(0.3, "pop"), (0.9, "slap"), ("s1+0.1", "whoosh"), ("s1+1.0", "crack")],
@@ -450,7 +450,7 @@ def render_video(scenes, total, fps, wav, out, meta=None):
                            "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
                            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])   # 3D 블록 인형(WebGL)용
         pg = b.new_page(viewport={"width": 1080, "height": 1920})
         pg.goto(f"http://127.0.0.1:{srv.server_port}/scene.html")
         pg.evaluate("window.ready")

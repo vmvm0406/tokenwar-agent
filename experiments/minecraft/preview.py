@@ -13,7 +13,7 @@ h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h); threading.Thread(target=srv.serve_forever, daemon=True).start()
 shots = []
 with sync_playwright() as p:
-    b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1080, "height": 1920})
+    b = p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]); pg = b.new_page(viewport={"width": 1080, "height": 1920})
     pg.goto(f"http://127.0.0.1:{srv.server_port}/scene.html"); pg.evaluate("window.ready")
     for sp in specs:
         name, t, d, *rest = sp.split(","); subs = [float(x) for x in rest[0].split(";")] if rest else []
