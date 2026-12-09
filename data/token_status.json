@@ -1,14 +1,24 @@
 {
-  "checked_at": "2026-12-07T07:25:55.426881+00:00",
-  "problems": [
-    "토큰이 무효: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.",
-    "인스타 계정 조회 실패: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
-  ],
-  "type": null,
-  "valid": null,
+  "checked_at": "2026-12-09T15:02:59.605685+00:00",
+  "problems": [],
+  "type": "PAGE",
+  "valid": true,
   "expires_at": "never",
-  "data_access_expires_at": "never",
-  "scopes": null,
+  "data_access_expires_at": "2027-03-09T14:58:18+00:00",
+  "scopes": [
+    "pages_show_list",
+    "business_management",
+    "instagram_basic",
+    "instagram_manage_insights",
+    "instagram_content_publish",
+    "pages_read_engagement",
+    "public_profile"
+  ],
+  "instagram": {
+    "username": "aboutblock_studio",
+    "followers_count": 132,
+    "media_count": 14
+  },
   "threads": {
     "valid": true,
     "expires_at": "2027-01-15T04:57:55+00:00",
