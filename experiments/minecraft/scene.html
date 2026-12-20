@@ -2081,7 +2081,7 @@ const SC = {
     bigWord('스컬크의 고향', u - 0.2, '#6fe0d0');
   },
   yshale(t, d) {
-    bg(); const [k, u] = cut(t, d, 3);
+    bg(); let [k, u] = cut(t, d, 4); if (k === 1) { k = 0; u = t; } else if (k > 1) k -= 1;   // 셰일 설명은 자막 두 장(두 줄씩)
     if (k < 2) {   // 셰일 단면: 얇은 층이 겹친 돌, 그 안에 화석 → 영혼셰일 얼굴
       shaleLayers(u + k * 3);
       if (k === 0) { if (u > 0.9) fossil(W / 2, 560, clamp((u - 0.9) / 0.4)); bigWord(u < 0.9 ? '셰일' : '화석', u < 0.9 ? u - 0.1 : u - 0.9, '#d8c8a8'); return; }
