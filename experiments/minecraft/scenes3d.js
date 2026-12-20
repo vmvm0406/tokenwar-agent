@@ -67,9 +67,9 @@ function heroUpdate(A, t, spin = 0.6) {
 function buildDims(A) {
   const T3 = A.THREE;
   for (let x = -9; x <= 9; x++) for (let z = -4; z <= 4; z++) A.add(x, -1, z, 'ds_polished');
-  const ks = ['grass', 'netherrack', 'end_stone', 'redsculk'], ms = [];
+  const ks = ['grass', 'netherrack', 'end_stone', 'siftground'], ms = [];
   ks.forEach((k, i) => { const x = -4.5 + i * 3, z = 0; A.add(Math.round(x), 0, z, 'ds_chiseled'); const m = new T3.Mesh(new T3.BoxGeometry(2.1, 2.1, 2.1), W3D.MAT[k]); m.position.set(Math.round(x) + 0.5, 2.6, z + 0.5); m.castShadow = true; A.extra.push(m); ms.push(m); });
-  const gl = new T3.PointLight(0xff7a64, 0, 8, 1.4); gl.position.set(5, 3.5, 2.5); A.extra.push(gl);
+  const gl = new T3.PointLight(0xffc0b8, 0, 8, 1.4); gl.position.set(5, 3.5, 2.5); A.extra.push(gl);
   A.ref = {ms, gl};
 }
 

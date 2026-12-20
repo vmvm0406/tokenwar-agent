@@ -33,6 +33,8 @@ function defineBlocks() {
   MAT.sculk = six(F('sculk'), F('sculk'), F('sculk'), {emissive: 0x0a3a40, emissiveIntensity: 0.25});
   const red = (r, g, b) => [Math.min(255, Math.max(g, b) * 1.35 + 20), r * 0.55 + g * 0.1, r * 0.5];
   MAT.redsculk = six(recolor(IMGS.sculk, red), recolor(IMGS.sculk, red), recolor(IMGS.sculk, red), {emissive: 0x3a0a08, emissiveIntensity: 0.35});
+  const coral = k => (r, g, b) => { const l = (r + g + b) / 3 / 220; return [Math.min(255, 236 * l * k), Math.min(255, 128 * l * k), Math.min(255, 126 * l * k)]; };   // 시프트 공개 영상(Minecraft LIVE 2026-09)의 산호색 땅
+  MAT.siftground = six(recolor(IMGS.end_stone, coral(0.92)), recolor(IMGS.end_stone, coral(1.05)), recolor(IMGS.end_stone, coral(0.8)));
   MAT.soulshale = six(F('soulshale'), F('soulshale'), F('soulshale'), {emissive: 0x0b3a34, emissiveIntensity: 0.3});
   MAT.grass = six(F('grass_side'), tint(IMGS.grass_top, 0x79c05a), F('dirt'));
   MAT.dirt = six(F('dirt')); MAT.netherrack = six(F('netherrack')); MAT.end_stone = six(F('end_stone'));
