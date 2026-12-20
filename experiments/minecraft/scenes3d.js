@@ -73,17 +73,23 @@ function buildDims(A) {
   A.ref = {ms, gl};
 }
 
-// ---------- 시프트 (던전스 2 설정: 붉은 스컬크 땅, 청록 풀, 떠다니는 영혼) ----------
+// ---------- 시프트 (공개 영상·Dungeons II 그림 참고: 연어색 땅, 산호색 긴 풀, 청록 하늘, 연어색 탑, 연회색 바위, 청록·흰 나무, 떠다니는 영혼) ----------
 function buildSift(A) {
-  const T3 = A.THREE, R = R3(11);
-  const h = (x, z) => Math.round(Math.sin(x * 0.35) * 1.4 + Math.cos(z * 0.3) * 1.2 + Math.sin((x + z) * 0.18) * 1.5);
-  for (let x = -16; x <= 16; x++) for (let z = -16; z <= 16; z++) { const y = h(x, z); for (let yy = y - 2; yy <= y; yy++) A.add(x, yy, z, 'redsculk'); }
-  const pm = new T3.MeshLambertMaterial({color: 0x2fc8b0, emissive: 0x0a4a40}), pm2 = new T3.MeshLambertMaterial({color: 0x6ff0d0, emissive: 0x157060});
-  for (let n = 0; n < 90; n++) { const x = Math.floor(-15 + R() * 30), z = Math.floor(-15 + R() * 30), y = h(x, z) + 1, hh = 0.5 + R() * 1.6;
-    const st = new T3.Mesh(new T3.BoxGeometry(0.16, hh, 0.16), pm); st.position.set(x + 0.5, y + hh / 2, z + 0.5); A.extra.push(st);
-    const top = new T3.Mesh(new T3.BoxGeometry(0.5, 0.25, 0.5), pm2); top.position.set(x + 0.5, y + hh, z + 0.5); A.extra.push(top); }
-  const sg = new T3.Group(), sm = new T3.MeshBasicMaterial({color: 0xbff8ff, transparent: true, opacity: 0.85});
-  for (let n = 0; n < 50; n++) { const m = new T3.Mesh(new T3.BoxGeometry(0.3, 0.3, 0.3), sm); m.userData.r = [R(), R(), R()]; sg.add(m); }
+  const T3 = A.THREE, R = R3(11), M = W3D.MAT;
+  const h = (x, z) => Math.round(Math.sin(x * 0.22) * 0.8 + Math.cos(z * 0.2) * 0.8 + Math.sin((x + z) * 0.12));
+  for (let x = -26; x <= 26; x++) for (let z = -26; z <= 26; z++) { const y = h(x, z); for (let yy = y - 1; yy <= y; yy++) A.add(x, yy, z, 'siftground'); }
+  const tower = (cx, cz, w, ht) => { const y0 = h(cx, cz); for (let y = 1; y <= ht; y++) { const ww = y >= ht - 1 ? w + 1 : w - (y > ht * 0.4 && y < ht * 0.8 ? 1 : 0); for (let x = -ww; x <= ww; x++) for (let z = -ww; z <= ww; z++) if (Math.abs(x) + Math.abs(z) <= ww * 1.5) A.add(cx + x, y0 + y, cz + z, 'siftground'); } };
+  [[-16, -14, 2, 13], [12, -18, 2, 16], [20, 4, 1, 10], [-22, 6, 2, 11]].forEach(a => tower(...a));
+  const spire = (cx, cz, n) => { for (let i = 0; i < n; i++) { const x = cx + Math.floor((R() - 0.5) * 6), z = cz + Math.floor((R() - 0.5) * 4), ht = 2 + Math.floor(R() * 5), y0 = h(x, z); for (let y = 1; y <= ht; y++) A.add(x, y0 + y, z, 'siftrock'); } };
+  spire(2, -20, 14); spire(-8, -22, 8);
+  const tree = (cx, cz, leaf) => { const y0 = h(cx, cz), th = 4 + Math.floor(R() * 2); for (let y = 1; y <= th; y++) A.add(cx, y0 + y, cz, 'siftrock');
+    for (let x = -2; x <= 2; x++) for (let z = -2; z <= 2; z++) for (let y = 0; y < 2; y++) if (Math.abs(x) + Math.abs(z) < 4 - y) A.add(cx + x, y0 + th + y, cz + z, leaf); };
+  tree(-9, -6, 'siftleaf'); tree(8, -9, 'siftleafw'); tree(-13, 5, 'siftleafw'); tree(14, -2, 'siftleaf');
+  const gg = new T3.PlaneGeometry(1, 1);
+  for (let n = 0; n < 420; n++) { const x = Math.floor(-22 + R() * 44), z = Math.floor(-22 + R() * 44); if (Math.hypot(x, z) > 24 || Math.hypot(x, z) < 3) continue; const s = 1.3 + R() * 1.4;
+    for (const r of [Math.PI / 4, -Math.PI / 4]) { const m = new T3.Mesh(gg, M.siftgrass); m.scale.set(s, s, s); m.rotation.y = r; m.position.set(x + 0.5, h(x, z) + 0.5 + s / 2 - 0.02, z + 0.5); A.extra.push(m); } }
+  const sg = new T3.Group(), sm = new T3.MeshBasicMaterial({color: 0xe8fffc, transparent: true, opacity: 0.85});
+  for (let n = 0; n < 50; n++) { const m = new T3.Mesh(new T3.BoxGeometry(0.22, 0.22, 0.22), sm); m.userData.r = [R(), R(), R()]; sg.add(m); }
   A.extra.push(sg); A.ref = {sg};
 }
 function siftUpdate(A, t) { A.ref.sg.children.forEach(m => { const [a, b, c] = m.userData.r, ph = (t * (0.08 + a * 0.1) + b) % 1; m.position.set((a - 0.5) * 30 + Math.sin(t + c * 6) * 0.8, 2 + ph * 10, (c - 0.5) * 30); m.rotation.y = t + a; }); }
@@ -155,7 +161,7 @@ Object.assign(SC, {
     if (k === 0) { W3D.draw(ctx, {id: 'hero', build: buildHero, cam: {pos: [Math.sin(t * 0.3) * 6, 4, Math.cos(t * 0.3) * 6], look: [0, 2.2, 0], fov: 45}, bg: 0x05070c, fog: [0x05070c, 6, 24], light: {amb: 0.5, hemi: 0.3, sun: 0.7, dir: [6, 12, 10]}, t, update: A => heroUpdate(A, t)}); bigWord('던전스 2', u - 0.1, '#ffd27a'); return; }
     if (k === 1) {
       const a = 0.6 + u * 0.12;
-      W3D.draw(ctx, {id: 'sift', build: buildSift, cam: {pos: [Math.sin(a) * 26, 14, Math.cos(a) * 26], look: [0, 1, 0], fov: 45}, bg: 0x2a1418, fog: [0x2a1418, 20, 60], light: {amb: 0.7, hemi: 0.5, sun: 1.0, dir: [10, 25, 6], sunColor: 0xffc8b8}, t, update: A => siftUpdate(A, t)});
+      W3D.draw(ctx, {id: 'sift', build: buildSift, cam: {pos: [Math.sin(a) * 19, 6.5, Math.cos(a) * 19], look: [0, 3.5, 0], fov: 50}, bg: 0x5cd3c6, fog: [0x7fd9cc, 30, 75], light: {amb: 0.85, hemi: 0.5, sun: 0.9, dir: [10, 25, 6], sunColor: 0xfff0e8}, t, update: A => siftUpdate(A, t)});
       bigWord(u < 1.3 ? '붉은 스컬크' : '영혼', u < 1.3 ? u - 0.1 : u - 1.3, u < 1.3 ? '#ff7a6a' : '#bff4ff'); return;
     }
     const z = E3(u / 2);

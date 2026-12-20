@@ -33,8 +33,21 @@ function defineBlocks() {
   MAT.sculk = six(F('sculk'), F('sculk'), F('sculk'), {emissive: 0x0a3a40, emissiveIntensity: 0.25});
   const red = (r, g, b) => [Math.min(255, Math.max(g, b) * 1.35 + 20), r * 0.55 + g * 0.1, r * 0.5];
   MAT.redsculk = six(recolor(IMGS.sculk, red), recolor(IMGS.sculk, red), recolor(IMGS.sculk, red), {emissive: 0x3a0a08, emissiveIntensity: 0.35});
-  const coral = k => (r, g, b) => { const l = (r + g + b) / 3 / 220; return [Math.min(255, 236 * l * k), Math.min(255, 128 * l * k), Math.min(255, 126 * l * k)]; };   // 시프트 공개 영상(Minecraft LIVE 2026-09)의 산호색 땅
-  MAT.siftground = six(recolor(IMGS.end_stone, coral(0.92)), recolor(IMGS.end_stone, coral(1.05)), recolor(IMGS.end_stone, coral(0.8)));
+  // 시프트 (Minecraft LIVE 2026-09 공개 영상·Dungeons II 그림 참고): 연어색 땅, 산호색 긴 풀, 연회색 바위, 청록·흰 잎
+  let sd = 31; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const paint = (base, spots, alpha) => { const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d');
+    if (!alpha) { g.fillStyle = base; g.fillRect(0, 0, 16, 16); }
+    spots(g); return c; };
+  const clumps = (cols, n) => g => { for (let i = 0; i < n; i++) { const x = rnd() * 16 | 0, y = rnd() * 16 | 0; g.fillStyle = cols[rnd() * cols.length | 0]; g.fillRect(x, y, 1 + (rnd() < 0.5), 1 + (rnd() < 0.35)); } };
+  const gTop = paint('#e8847c', clumps(['#d4686a', '#f29a90', '#c85c60', '#f6aea2'], 70));
+  const gSide = paint('#d9726e', clumps(['#c05a5e', '#e8847c', '#b24f56', '#e99088'], 70));
+  MAT.siftground = six(gSide, gTop, gSide);
+  MAT.siftrock = six(paint('#c9d3d6', clumps(['#aebcc0', '#dfe6e8', '#9fadb2'], 60)));
+  MAT.siftleaf = six(paint('#8fded6', clumps(['#6cc8c0', '#bdeee8', '#e8fbf8', '#5ab5ae'], 80)));
+  MAT.siftleafw = six(paint('#e4f2f0', clumps(['#c4e2de', '#ffffff', '#a9d8d2'], 60)));
+  const grass = paint('', g => { const H = [6, 11, 14, 9, 7, 12, 15, 13, 8, 10, 14, 11, 6, 9, 13, 7];   // 불꽃처럼 들쭉날쭉한 산호색 풀 덤불
+    H.forEach((hh, x) => { for (let y = 16 - hh; y < 16; y++) { if (x % 4 === 3 && y < 16 - hh + 3) continue; const k = (y - (16 - hh)) / hh; g.fillStyle = k < 0.25 ? '#ffb8ac' : (x + y) % 5 === 0 ? '#cf5a62' : k < 0.6 ? '#f2918a' : '#e2706e'; g.fillRect(x, y, 1, 1); } }); }, true);
+  MAT.siftgrass = new THREE.MeshBasicMaterial({map: canvasTex(grass), transparent: true, alphaTest: 0.5, side: THREE.DoubleSide});
   MAT.soulshale = six(F('soulshale'), F('soulshale'), F('soulshale'), {emissive: 0x0b3a34, emissiveIntensity: 0.3});
   MAT.grass = six(F('grass_side'), tint(IMGS.grass_top, 0x79c05a), F('dirt'));
   MAT.dirt = six(F('dirt')); MAT.netherrack = six(F('netherrack')); MAT.end_stone = six(F('end_stone'));
