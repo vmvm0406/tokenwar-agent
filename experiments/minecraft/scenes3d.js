@@ -89,16 +89,25 @@ function buildSift(A) {
 function siftUpdate(A, t) { A.ref.sg.children.forEach(m => { const [a, b, c] = m.userData.r, ph = (t * (0.08 + a * 0.1) + b) % 1; m.position.set((a - 0.5) * 30 + Math.sin(t + c * 6) * 0.8, 2 + ph * 10, (c - 0.5) * 30); m.rotation.y = t + a; }); }
 
 // ---------- 셰일 단면 (진흙 층) + 화석 / 영혼셰일 ----------
-function buildShale(A) {
-  const T3 = A.THREE, ks = ['ds_polished', 'ds_cobbled', 'ds_tiles', 'dirt', 'ds_bricks', 'ds_polished', 'ds_cobbled'];
-  for (let y = 0; y < 7; y++) for (let x = -5; x <= 5; x++) for (let z = -3; z <= 0; z++) A.add(x, y, z, ks[y]);
-  const bone = new T3.MeshLambertMaterial({color: 0xe6d8b8}), fg = new T3.Group();
+function buildShale(A) {   // 셰일: 얇은 돌판이 차곡차곡 쌓인 덩어리. 윗판을 열면 안쪽 면에 화석 → 싱어 얼굴
+  const T3 = A.THREE;
+  for (let x = -5; x <= 5; x++) for (let z = -4; z <= 3; z++) A.add(x, -1, z, 'ds_polished');
+  const cols = [0x55585f, 0x45484f, 0x5d6067, 0x4b4e55, 0x585b62, 0x42454c], TH = 0.24, SW = 3.4, SD = 2.4;
+  let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const tex = (c, rx, ry) => { const cv = document.createElement('canvas'); cv.width = cv.height = 16; const g = cv.getContext('2d');
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const v = 0.84 + rnd() * 0.3 - (y % 5 === 0 ? 0.08 : 0); g.fillStyle = `rgb(${((c >> 16) & 255) * v | 0},${((c >> 8) & 255) * v | 0},${(c & 255) * v | 0})`; g.fillRect(x, y, 1, 1); }
+    const t = new T3.CanvasTexture(cv); t.magFilter = t.minFilter = T3.NearestFilter; t.colorSpace = T3.SRGBColorSpace; t.wrapS = t.wrapT = T3.RepeatWrapping; t.repeat.set(rx, ry); return new T3.MeshLambertMaterial({map: t}); };
+  const plates = cols.map((c, i) => { const m = new T3.Mesh(new T3.BoxGeometry(SW - (i % 2) * 0.08, TH, SD - (i % 3) * 0.05), [tex(c, SD / 1.2, TH), tex(c, SD / 1.2, TH), tex(c, SW / 1.2, SD / 1.2), tex(c, SW / 1.2, SD / 1.2), tex(c, SW / 1.2, TH), tex(c, SW / 1.2, TH)]); m.castShadow = m.receiveShadow = true; m.userData.y = TH / 2 + i * TH; A.extra.push(m); return m; });
+  const lid = new T3.Group(); lid.position.set(0, 4 * TH, -SD / 2); A.extra.push(lid);   // 위 두 판은 뒤쪽 모서리를 축으로 열림
+  plates.slice(4).forEach((m, j) => { A.extra.splice(A.extra.indexOf(m), 1); m.userData.ly = TH / 2 + j * TH; lid.add(m); });
+  const top = 4 * TH + 0.005, bone = new T3.MeshLambertMaterial({color: 0xd9ccb0}), fg = new T3.Group();
   const F = ['......bb..........', '.b...bbbb.........', '.bb.b.b.b.b.b.b.bb', '.bbbbbbbbbbbbbbbbb', '.bb.b.b.b.b.b.b.bb', '.b...bbbb.........', '......bb..........'];
-  F.forEach((row, r) => [...row].forEach((ch, c) => { if (ch !== 'b') return; const m = new T3.Mesh(new T3.BoxGeometry(0.2, 0.2, 0.06), bone); m.position.set(-3.6 + c * 0.2, 4.6 - r * 0.2, 1.03); fg.add(m); }));
+  F.forEach((row, r) => [...row].forEach((ch, c) => { if (ch !== 'b') return; const m = new T3.Mesh(new T3.BoxGeometry(0.15, 0.03, 0.15), bone); m.position.set(-1.3 + c * 0.15, top, -0.45 + r * 0.15); fg.add(m); }));
   A.extra.push(fg);
-  const soul = new T3.Mesh(new T3.BoxGeometry(1.3, 1.3, 1.3), W3D.MAT.soulshale); soul.position.set(2.5, 2.5, 0.9); A.extra.push(soul);
-  const gl = new T3.PointLight(0x5ff0d8, 0, 6, 1.5); gl.position.set(2.5, 2.5, 2.5); A.extra.push(gl);
-  A.ref = {fg, soul, gl};
+  const fm = W3D.MAT.soulshale[4].clone(); fm.transparent = true;
+  const face = new T3.Mesh(new T3.PlaneGeometry(1.7, 1.7), fm); face.rotation.x = -Math.PI / 2; face.position.set(0, top + 0.01, 0); A.extra.push(face);
+  const gl = new T3.PointLight(0x5ff0d8, 0, 6, 1.5); gl.position.set(0, top + 1.4, 0.6); A.extra.push(gl);
+  A.ref = {plates, lid, fg, face, gl, TH};
 }
 
 // ---------- 하늘 차원 섬 (노치 스크린샷의 느낌: 연보라 하늘, 떠 있는 섬, 아래로 흐르는 물, 구름) ----------
@@ -136,7 +145,7 @@ Object.assign(SC, {
       bigWord('싱어', u - 0.9, '#6fe0d0');
       return;
     }
-    W3D.draw(ctx, {id: 'dims', build: buildDims, cam: {pos: [0.5 + Math.sin(u * 0.4) * 1.5, 6, 33], look: [0.5, 1.8, 0.5], fov: 40}, bg: 0x0b0d14, fog: [0x0b0d14, 24, 60], light: {amb: 0.85, hemi: 0.5, sun: 1.3, dir: [8, 20, 12]}, t,
+    W3D.draw(ctx, {id: 'dims', build: buildDims, cam: {pos: [0.5, 6, 33], look: [0.5, -1.2, 0.5], fov: 40}, bg: 0x0b0d14, fog: [0x0b0d14, 24, 60], light: {amb: 0.85, hemi: 0.5, sun: 1.3, dir: [8, 20, 12]}, t,
       update: A => { A.ref.ms.forEach((m, i) => { const q = E3((u - i * 0.25) / 0.35); m.scale.setScalar(Math.max(0.001, q)); m.rotation.y = t * 0.8 + i; }); A.ref.gl.intensity = 6 * E3((u - 0.75) / 0.3); }});
     ['오버월드', '네더', '엔드', '시프트'].forEach((n, i) => { if (u < i * 0.25 + 0.2) return; const [x, y] = W3D.project([Math.round(-4.5 + i * 3) + 0.5, -0.2, 1.2]); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); text(n, x, y + 50, 46, i === 3 ? '#ff9a7a' : '#e6eaf0', 'G11B', 'center', 8); ctx.restore(); });
     bigWord('네 번째 차원', u - 0.95, '#ff9a7a');
@@ -156,18 +165,23 @@ Object.assign(SC, {
     bigWord(k === 2 ? '딥 다크 포털' : '스컬크의 고향', u - 0.2, k === 2 ? '#8fd0ff' : '#6fe0d0');
   },
   yshale(t, d) {
-    let [k, u] = cut(t, d, 4); if (k === 1) { k = 0; u = t; } else if (k > 1) k -= 1;
-    if (k < 2) {
-      const z = E3(u / 2.5);
-      W3D.draw(ctx, {id: 'shale', build: buildShale, cam: {pos: [2 + z * 1.5, 6, 27 - z * 3], look: [0.5, 3.5, 0], fov: 40}, bg: 0x101318, fog: [0x101318, 20, 50], light: {amb: 0.7, hemi: 0.4, sun: 1.0, dir: [6, 14, 16]}, t,
-        update: A => { A.ref.fg.visible = k === 1 || u > 0.9; A.ref.soul.visible = k === 1 && u > 0.2; A.ref.gl.intensity = k === 1 ? 5 : 0; A.ref.soul.rotation.y = 0; }});
-      if (k === 0) bigWord(u < 0.9 ? '셰일' : '화석', u < 0.9 ? u - 0.1 : u - 0.9, '#d8c8a8'); else bigWord('싱어의 얼굴', u - 0.3, '#6fe0d0');
+    const [rk, ru] = cut(t, d, 4);
+    if (rk < 3) {
+      const open = rk === 0 ? 0 : E3((rk === 1 ? ru : 2) / 0.7), q = rk === 2 ? E3(ru / 1.4) : 0;
+      W3D.draw(ctx, {id: 'shale', build: buildShale, cam: {pos: rk < 2 ? L3([0.6, 5.6, 11], [0.3, 5.4, 8.6], Math.min(1, t / 4)) : L3([0.3, 5.4, 8.6], [0, 5.2, 5.0], q), look: rk < 2 ? [0, -0.35, -0.2] : L3([0, -0.35, -0.2], [0, -0.2, -0.6], q), fov: 40}, bg: 0x101318, fog: [0x101318, 14, 40], light: {amb: 0.75, hemi: 0.4, sun: 1.0, dir: [5, 12, 8]}, t,
+        update: A => { const R = A.ref;
+          R.plates.forEach((m, i) => { const f = E3((t - i * 0.14) / 0.3), y0 = i < 4 ? m.userData.y : m.userData.ly; m.position.y = y0 + (1 - f) * 3; m.visible = t > i * 0.14; });
+          R.lid.position.y = 4 * R.TH; R.lid.rotation.x = -open * 1.25;
+          R.fg.visible = open > 0.3 && rk === 1 || (rk === 2 && q < 0.5); R.fg.scale.y = 1;
+          R.face.visible = rk === 2; R.face.material.opacity = q; R.gl.intensity = rk === 2 ? 4 * q + Math.sin(t * 4) * 0.5 : 0; }});
+      if (rk === 0) bigWord('셰일', ru - 0.1, '#d8c8a8'); else if (rk === 1) bigWord('화석', ru - 0.3, '#d8c8a8'); else bigWord('싱어의 얼굴', ru - 0.3, '#6fe0d0');
       return;
     }
+    const u = ru;
     W3D.draw(ctx, {id: 'pair', build: A => { const T3 = A.THREE; for (let x = -6; x <= 6; x++) for (let z = -3; z <= 3; z++) A.add(x, -1, z, 'ds_polished');
         const a = new T3.Mesh(new T3.BoxGeometry(1.6, 1.6, 1.6), W3D.MAT.rdeep); a.position.set(-1.9, 1.4, 0); const b = new T3.Mesh(new T3.BoxGeometry(1.6, 1.6, 1.6), W3D.MAT.soulshale); b.position.set(1.9, 1.4, 0); a.castShadow = b.castShadow = true;
         const gl = new T3.PointLight(0x5ff0d8, 6, 7, 1.5); gl.position.set(1.9, 2.5, 2); A.extra.push(a, b, gl); A.ref = {a, b}; },
-      cam: {pos: [0, 5, 17], look: [0, 1.4, 0], fov: 42}, bg: 0x0b0d14, fog: [0x0b0d14, 12, 40], light: {amb: 0.6, hemi: 0.4, sun: 1.0, dir: [6, 14, 10]}, t,
+      cam: {pos: [0, 5, 17], look: [0, 0.3, 0], fov: 42}, bg: 0x0b0d14, fog: [0x0b0d14, 12, 40], light: {amb: 0.6, hemi: 0.4, sun: 1.0, dir: [6, 14, 10]}, t,
       update: A => { A.ref.a.rotation.y = t * 0.5; A.ref.b.rotation.y = -t * 0.5; }});
     const p1 = W3D.project([-1.9, 0.3, 0]), p2 = W3D.project([1.9, 0.3, 0]);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); text('고대 도시', p1[0], p1[1] + 80, 50, '#cfd6e0', 'G11B', 'center', 8); text('시프트', p2[0], p2[1] + 80, 50, '#6fe0d0', 'G11B', 'center', 8);
