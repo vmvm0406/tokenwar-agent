@@ -178,7 +178,7 @@ CUES = {
     "wchunk": [(0.2, "pop"), ("s1", "mc:Grass_dig1@0.4"), ("s1+0.6", "mc:Grass_dig1@0.4"), ("s1+1.2", "mc:Grass_dig1@0.4")],
     "wreal": [(0.2, "mc:Click@0.3"), ("s1+0.6", "whoosh"), ("s2", "mc:Bell_use1@0.5~1.5")],
     # 구리 반 블록 편 (운영자 2026-11-25)
-    "yhook": [(0.1, "whoosh"), (0.35, "mc:Stone_dig1@0.4"), (0.65, "mc:Stone_dig2@0.4"), (1.0, "boom"), ("s1", "pop")],
+    "yhook": [(1.0, "pop"), ("s1", "pop")],   # 첫 줄 목소리가 묻히지 않게 앞쪽 효과음 뺌 (운영자 2026-12-20)
     "ysinger": [(0.1, "whoosh"), (0.9, "slap"), ("s1", "pop"), ("s1+0.18", "pop"), ("s1+0.36", "pop"), ("s1+0.7", "boom")],
     "ysift": [(0.1, "pop"), ("s1", "whoosh"), ("s2", "mc:Sculk_charge1@0.5"), ("s3", "mc:Sculk_spread1@0.5")],
     "yshale": [(0.1, "mc:Page_turn1@0.5"), (0.9, "pop"), ("s1+0.2", "slap"), ("s2", "whoosh"), ("s2+0.6", "pop")],

@@ -17,8 +17,9 @@ const IMG = {};
 const NAMES = {gear: 'gear', chest: 'soul_ref/chest', dtiles: 'soul_ref/dtiles', soulfire: 'soul_ref/soulfire', soultex: 'soul_ref/soultex', skel: 'powder_ref/skel', stray: 'powder_ref/stray', husk: 'powder_ref/husk', drowned: 'powder_ref/drowned', frostm: 'powder_ref/frost', iceball: 'powder_ref/iceball', lboots: 'powder_ref/lboots', ltunic: 'powder_ref/ltunic', soul: 'powder_ref/soul', snowb: 'powder_ref/snow', steve5: 'powder_ref/steve', zomb5: 'powder_ref/zombie', mtex: 'glitch_ref/missingtex', powder: 'glitch_ref/powder', ptex: 'glitch_ref/powder_tex', dtex: 'glitch_ref/dirt_tex', stex: 'glitch_ref/stone_tex', wtex: 'glitch_ref/planks_tex', sntex: 'glitch_ref/sand_tex', g0: 'gear_ref/Gear_0_(texture)_JE1', g1: 'gear_ref/Gear_1_(texture)_JE1', gshot1: 'gear_ref/Gears', gshot2: 'gear_ref/Gears_Water_and_Lava_(Indev_0.31)', gshotc: 'gear_ref/Gears_on_cobblestone', cob1: 'gear_ref/Cobblestone_(texture)_JE1', rdust: 'gear_ref/Redstone_Dust_JE1_BE1', pascal: 'gear_ref/pascaline', sp1: 'Sponge_JE1_BE1', sp2: 'Sponge_JE2_BE2', sp3: 'Sponge_JE3_BE3', wet: 'Wet_Sponge_JE2_BE2', water: 'Water_JE16',
   grass: 'Grass_Block_JE7_BE6', obs: 'Obsidian_JE3_BE2', furnace: 'Furnace_JE4', nether: 'Netherrack_JE4_BE2',
   pris: 'Prismarine_JE2_BE2', sand: 'Sand_JE5_BE3', tnt: 'TNT_JE3_BE2', eg: 'Elder_Guardian_JE2_BE2', cobble: 'Cobblestone_JE5_BE3', lava: 'Lava_JE19', pick: 'Diamond_Pickaxe_JE3_BE3', gun: 'Gunpowder_JE2_BE2', sstone: 'Sandstone_JE6_BE3', plate: 'Stone_Pressure_Plate_JE5_BE2', bedrock: 'Bedrock_JE2_BE2', farmland: 'Farmland_JE4_BE6', seeds: 'Wheat_Seeds_JE1_BE1', dirt: 'Dirt_JE2_BE2', stone: 'Stone_JE5_BE3', steve: 'Steve_classic_JE6', nrc: 'Nether_Reactor_Core_BE1', nrc2: 'Nether_Reactor_Core_BE2', nrci: 'Initialized_Nether_Reactor_Core_BE1', nrcf: 'Finished_Nether_Reactor_Core_BE1', gold: 'Block_of_Gold_JE6_BE3', glow: 'Glowstone_Dust_JE2_BE2', quartz: 'Nether_Quartz_JE2_BE2', iron: 'Iron_Ingot_JE3_BE2', dia: 'Diamond_JE3_BE3', soulsand: 'Soul_Sand_JE2_BE2', pig: 'Zombified_Piglin_JE2', skull: 'Wither_Skeleton_Skull_(S)_JE2', wither: 'Wither_JE2_BE2', sfire: 'Soul_Fire_BE', fire: 'Fire_JE7', sculk: 'Sculk_JE1_BE1', bubble: 'Bubble_Column_JE1_BE1', sstex: 'Soul_Sand_(texture)_JE2_BE2', zombie: 'Zombie_JE5_BE2', warden: 'Warden_JE1_BE1', catalyst: 'Sculk_Catalyst_JE1', shrieker: 'Sculk_Shrieker_JE1_BE2', hoe: 'Diamond_Hoe_JE3_BE3', rdeep: 'Reinforced_Deepslate_JE1_BE1', deepslate: 'Deepslate_JE2', xp: 'Experience_Orb_Value_3-6', vault: 'Vault_JE6_BE5', npick: 'Netherite_Pickaxe_JE3_BE2', dragon: 'Ender_Dragon_JE1_BE1', piston: 'Piston_(U)_JE4', torch: 'Redstone_Torch_JE5', sign: 'Oak_Sign_(12)_JE5', endstone: 'End_Stone_JE3_BE2', honey: 'Honeycomb_JE2_BE2', cslab: 'Exposed_Cut_Copper_Slab_JE1_BE1'};
-window.mob3dReady = new Promise(r => window.__mob3dDone = r);   // 3D 블록 인형 (mobs3d.js)
-window.ready = Promise.all([window.mob3dReady, 
+window.mob3dReady = new Promise(r => window.__mob3dDone = r);
+window.w3dReady = new Promise(r => window.__w3dDone = r);   // 3D 블록 세계 (world3d.js)   // 3D 블록 인형 (mobs3d.js)
+window.ready = Promise.all([window.mob3dReady, window.w3dReady, 
   ...Object.entries(NAMES).map(([k, n]) => new Promise(r => { const i = new Image(); i.onload = r; i.src = `assets/blocks/${n}.png`; IMG[k] = i; })),
   document.fonts.load('80px G14'), document.fonts.load('66px G11B')]);
 
@@ -417,7 +418,7 @@ const SC = {
     const p = clamp(t / 0.3), s = lerp(1.5, 1, ease(p));
     const sh = t > 0.3 && t < 0.55 ? Math.sin(t * 100) * 12 : 0;
     ctx.save(); ctx.shadowColor = 'rgba(200,230,255,0.45)'; ctx.shadowBlur = 50;   // 어두운 블록(스컬크 등)도 배경과 구분되게
-    if (EP && EP.nextBlock === 'terrain') terrain(t, W / 2, 580, 76); else if (EP && EP.nextBlock === 'sky') { ctx.globalAlpha = ease(p); skyIsland(W / 2 + sh, 420, 180, t); ctx.globalAlpha = 1; } else if (EP && EP.nextBlock === 'glitch') { ctx.globalAlpha = ease(p); texCube(GLITCH, W / 2 + sh, 520 - (s - 1) * 300, 380 * s); ctx.globalAlpha = 1; } else if (EP && EP.nextBlock === 'gear') { ctx.globalAlpha = ease(p); gearPix(W / 2 + sh, 640 - (s - 1) * 300, 300 * s, t * 1.5); ctx.globalAlpha = 1; } else
+    if (EP && EP.nextBlock === 'terrain') terrain(t, W / 2, 580, 76); else if (EP && EP.nextBlock === 'sky') { skyScene(t); } else if (EP && EP.nextBlock === 'glitch') { ctx.globalAlpha = ease(p); texCube(GLITCH, W / 2 + sh, 520 - (s - 1) * 300, 380 * s); ctx.globalAlpha = 1; } else if (EP && EP.nextBlock === 'gear') { ctx.globalAlpha = ease(p); gearPix(W / 2 + sh, 640 - (s - 1) * 300, 300 * s, t * 1.5); ctx.globalAlpha = 1; } else
     cube(IMG[(EP && EP.nextBlock) || 'obs'], 0, 0, 0, 440 * s, W / 2 + sh, 560 - (s - 1) * 300, ease(p));
     ctx.restore();
     if (t > 0.3) { const q = clamp((t - 0.3) / 0.6); ctx.fillStyle = `rgba(120,100,160,${0.6 * (1 - q)})`; for (let k = -6; k <= 6; k++) ctx.fillRect(snap(W / 2 + k * 60 * (1 + q)), snap(1000 - q * 60 - Math.abs(k) * 6), 18, 18); }
@@ -2060,8 +2061,8 @@ const SC = {
     // 차원 넷: 오버월드 · 네더 · 엔드 · ?(시프트)
     const L = [[IMG.grass, '오버월드'], [IMG.nether, '네더'], [IMG.endstone, '엔드']];
     L.forEach(([im, n], i) => { const q = back((u - i * 0.18) / 0.3); if (q <= 0) return; const x = 150 + i * 260; cube(im, 0, 0, 0, 210 * q, x, 520); text(n, x, 820, 46, '#cfd6e0', 'G11B', 'center', 6); });
-    const q4 = back((u - 0.7) / 0.35);
-    if (q4 > 0) { const x = 150 + 3 * 260; ctx.save(); ctx.translate(x, 650); ctx.scale(q4, q4); ctx.shadowColor = '#ff9a7a'; ctx.shadowBlur = 40 + 20 * Math.sin(u * 5); box(-80, -90, 160, 180, '#3a2030', '#ff9a7a', 8); text('?', 0, 50, 150, '#6fe0d0', 'G14', 'center', 0); ctx.restore(); text('시프트 · 2027', x, 820, 46, '#ff9a7a', 'G11B', 'center', 6); }
+    const q4 = back((u - 0.7) / 0.35);   // 시프트 = 붉은 스컬크 블록 (던전스 2 속 시프트 땅), 운영자 2026-12-20 '블록 형태로', '2027 빼'
+    if (q4 > 0) { const x = 150 + 3 * 260; ctx.save(); ctx.shadowColor = '#ff7a6a'; ctx.shadowBlur = 40 + 20 * Math.sin(u * 5); ctx.filter = 'hue-rotate(170deg) saturate(1.6) brightness(1.15)'; cube(IMG.sculk, 0, 0, 0, 210 * q4, x, 520); ctx.restore(); text('시프트', x, 820, 46, '#ff9a7a', 'G11B', 'center', 6); }
     bigWord('네 번째 차원', u - 0.75, '#ff9a7a');
   },
   ysift(t, d) {
@@ -2074,10 +2075,10 @@ const SC = {
     }
     if (k === 2) {   // 딥 다크의 문 → 안쪽이 시프트 색으로 빛남
       isoCubes(6, 140, W / 2, 470, (i, j) => (i + j) % 4 === 0 ? IMG.sculk : IMG.dtiles);
-      portalFrame(W / 2, 600, u); bigWord('딥 다크 포털', u - 0.2, '#8fd0ff'); return;
+      portalFrame(W / 2, 470, 140, u); bigWord('딥 다크 포털', u - 0.2, '#8fd0ff'); return;
     }
     isoCubes(6, 140, W / 2, 470, (i, j) => ((i + j) % 4 === 0 || (u > 0.4 && Math.hypot(i - 2.5, j - 2.5) < 1 + u * 2.2)) ? IMG.sculk : IMG.dtiles);
-    portalFrame(W / 2, 600, 2 + u);
+    portalFrame(W / 2, 470, 140, 2 + u);
     bigWord('스컬크의 고향', u - 0.2, '#6fe0d0');
   },
   yshale(t, d) {
@@ -2099,7 +2100,7 @@ const SC = {
   follow(t, d) {
     bg('#07070a', '#0d0d12', 0.02);
     ctx.save(); ctx.shadowColor = 'rgba(200,230,255,0.45)'; ctx.shadowBlur = 50;
-    if (EP && EP.nextBlock === 'terrain') terrain(9, W / 2, 580, 76, false); else if (EP && EP.nextBlock === 'sky') { skyIsland(W / 2, 420, 180, t + 3); } else if (EP && EP.nextBlock === 'glitch') { texCube(GLITCH, W / 2, 520, 380); } else if (EP && EP.nextBlock === 'gear') { gearPix(W / 2, 640, 300, t * 1.5); } else
+    if (EP && EP.nextBlock === 'terrain') terrain(9, W / 2, 580, 76, false); else if (EP && EP.nextBlock === 'sky') { skyScene(t + 2.5); } else if (EP && EP.nextBlock === 'glitch') { texCube(GLITCH, W / 2, 520, 380); } else if (EP && EP.nextBlock === 'gear') { gearPix(W / 2, 640, 300, t * 1.5); } else
     cube(IMG[(EP && EP.nextBlock) || 'obs'], 0, 0, 0, 440, W / 2, 560, 1);
     ctx.restore();
     const a = clamp(t / 0.5);
@@ -2350,13 +2351,16 @@ function tealPlants(ox, oy, S, t) {   // 청록 풀 (우리 픽셀 그림)
   for (let n = 0; n < 12; n++) { const i = Math.floor(R() * 6), j = Math.floor(R() * 6), x = ox + (i - j) * 134 * k, y = oy + (i + j) * 66.5 * k + 20 * k, h = 30 + R() * 40, sw = Math.sin(t * 2 + n) * 4;
     ctx.fillStyle = '#2fb8a8'; ctx.fillRect(snap(x - 6 + sw), y - h, 12, h); ctx.fillStyle = '#5fe0c8'; ctx.fillRect(snap(x - 18 + sw), y - h, 12, 12); ctx.fillRect(snap(x + 6 + sw), y - h + 12, 12, 12); }
 }
-function portalFrame(cx, by, u) {   // 강화된 심층암 문틀 + 안쪽이 시프트 색으로 일렁임
-  const S = 110, k = S / 268, gl = clamp(u / 0.8);
-  const g = ctx.createLinearGradient(cx - 160, by - 420, cx + 160, by); g.addColorStop(0, `rgba(255,120,100,${0.55 * gl})`); g.addColorStop(1, `rgba(60,220,200,${0.55 * gl})`);
-  ctx.fillStyle = g; ctx.fillRect(cx - 150, by - 290, 300, 270);
-  const R = rnd(9); ctx.fillStyle = `rgba(255,255,255,${0.7 * gl})`; for (let n = 0; n < 14; n++) { const y = by - 30 - ((u * 120 + R() * 260) % 250); ctx.fillRect(snap(cx - 140 + R() * 280), snap(y), 10, 10); }
-  for (let z = 0; z < 4; z++) { cube(IMG.rdeep, 0, 0, z, S, cx - 205, by - 40); cube(IMG.rdeep, 0, 0, z, S, cx + 205, by - 40); }
-  for (let x = -205; x <= 205; x += 102) cube(IMG.rdeep, 0, 0, 4, S, cx + x, by - 40);
+function portalFrame(ox, oy, S, u) {   // 고대 도시의 강화된 심층암 문틀 (바닥과 같은 아이소 격자 위, 뒤쪽 줄 j=1), 안쪽은 시프트 색으로 일렁임
+  const k = S / 268, P = (gi, gj, gz) => [ox + (gi - gj) * 134 * k, oy + (gi + gj) * 66.5 * k - (gz - 1) * 165 * k], J = 1, gl = clamp(u / 0.8);
+  for (let z = 1; z <= 3; z++) cube(IMG.rdeep, 1, J, z, S, ox, oy);   // 왼쪽 기둥
+  const q = [P(2, J + 0.5, 1), P(4, J + 0.5, 1), P(4, J + 0.5, 4), P(2, J + 0.5, 4)];
+  const g = ctx.createLinearGradient(q[3][0], q[3][1], q[1][0], q[1][1]); g.addColorStop(0, `rgba(255,120,100,${0.6 * gl})`); g.addColorStop(1, `rgba(60,220,200,${0.6 * gl})`);
+  ctx.fillStyle = g; ctx.beginPath(); q.forEach(([x, y], n) => n ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.fill();
+  const R = rnd(9); ctx.fillStyle = `rgba(255,255,255,${0.75 * gl})`;
+  for (let n = 0; n < 14; n++) { const [x, y] = P(2 + R() * 2, J + 0.5, 1 + ((R() * 3 + u * 0.8) % 3)); ctx.fillRect(snap(x), snap(y), 10, 10); }
+  for (let z = 1; z <= 3; z++) cube(IMG.rdeep, 4, J, z, S, ox, oy);   // 오른쪽 기둥
+  for (let i = 1; i <= 4; i++) cube(IMG.rdeep, i, J, 4, S, ox, oy);    // 위 가로대
 }
 function shaleLayers(u) {   // 셰일: 진흙이 쌓인 얇은 층 (우리 그림)
   const cols = ['#5b5550', '#6a635c', '#514b46', '#736b62', '#5f5852', '#48433f'], R = rnd(31);
@@ -2458,4 +2462,6 @@ window.renderTimeline = (T) => {
   }
 };
 </script>
-<script type="module" src="mobs3d.js"></script></body></html>
+<script src="scenes3d.js"></script>
+<script type="module" src="mobs3d.js"></script>
+<script type="module" src="world3d.js"></script></body></html>
