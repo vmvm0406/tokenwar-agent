@@ -1,0 +1,23 @@
+{
+ "approved": true,
+ "approved_at": "2026-12-21T02:50:00+09:00",
+ "date": "2026-12-21",
+ "type": "video",
+ "format": "explain",
+ "prebuilt": true,
+ "rights": "original",
+ "credit": "직접 제작 (블록 텍스처 minecraft.wiki, 3D 블록 장면 직접 구현, 효과음 마인크래프트 게임 소리, 목소리 일레븐랩스 Starter)",
+ "rights_note": "Minecraft 콘텐츠는 Mojang 사용 지침(영상 허용) 안에서, 로고·게임 음악 안 씀. 위키 스크린샷·그림은 붙이지 않고 참고만.",
+ "id": "2026-12-21-video-soulshale",
+ "title": "조각된 영혼셰일",
+ "topic": "마인크래프트 · 딥 프리즈 업데이트 · 시프트",
+ "caption": "고대 도시 상자에서 나오는 조각된 영혼셰일에는, 아직 게임에 없는 몹 '싱어'의 얼굴이 새겨져 있어요 🗿\n\n조각된 영혼셰일은 이번 12월 업데이트로 추가된 장식 블록이에요. 고대 도시 상자에서 23% 확률로 나오고, 크리에이티브 인벤토리에는 없어요.\n싱어는 마인크래프트 던전스 2에 나오는 캐릭터로, 2027년에 추가될 네 번째 차원 '시프트'에 살아요.\n던전스 2에서 시프트는 붉은 스컬크 땅에 청록 풀이 자라고 영혼이 떠다니는 차원이에요. 고대 도시 한가운데 있는 구조물이 시프트로 가는 포털이고, 딥 다크의 스컬크도 원래 시프트에서 왔다는 설정이에요.\n\n다음 편은 하늘 차원 ☁️",
+ "hashtags": [
+  "#마인크래프트",
+  "#마크",
+  "#마인크래프트업데이트",
+  "#시프트"
+ ],
+ "publish_at": "2026-12-21T09:00:00+09:00",
+ "note": "마인크래프트 블록 16편. make.py(episodes/soulshale.json, seed 7), 3D 블록 세계 world3d.js·scenes3d.js. 사실 출처: minecraft.wiki Chiseled_Soulshale, The_Sift, Dungeons_II:The_Sift, ko_kr 언어 파일."
+}
