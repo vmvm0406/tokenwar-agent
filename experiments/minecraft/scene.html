@@ -88,7 +88,7 @@ function yearBar(spec, t, d) {
   });
 }
 
-// ---------- 자막: 아래쪽 흰 글씨 + 검은 테두리, 마지막 줄 1240px ----------
+// ---------- 자막: 아래쪽 흰 글씨 + 검은 테두리, 마지막 줄 1125px (릴스 안전 영역 안) ----------
 function subtitle(s) {   // '|' = 정한 줄바꿈 (운영자 2026-11-22 "자막 잘 배치"). 그래도 넓으면 반으로 나눔
   if (!s) return;
   ctx.font = '62px G11B';
@@ -99,7 +99,7 @@ function subtitle(s) {   // '|' = 정한 줄바꿈 (운영자 2026-11-22 "자막
     for (let k = 1; k < w.length; k++) { const dd = Math.abs(ctx.measureText(w.slice(0, k).join(' ')).width - ctx.measureText(w.slice(k).join(' ')).width); if (dd < bd) { bd = dd; best = k; } }
     lines.push(w.slice(0, best).join(' '), w.slice(best).join(' '));
   }
-  lines.forEach((l, i) => text(l, W / 2, 1240 - (lines.length - 1 - i) * 82, 62, '#fff', 'G11B', 'center', 14));
+  lines.forEach((l, i) => text(l, W / 2, 1125 - (lines.length - 1 - i) * 82, 62, '#fff', 'G11B', 'center', 14));   // 마지막 줄 글자 바닥 약 1140px: 릴스 오른쪽 아래 버튼 줄(y 1150~)·아래 가림(1250~) 피함 (운영자 2026-12-21)
 }
 window.subWidths = (subs) => { ctx.font = '62px G11B'; return subs.map(s => s.split('|').map(x => Math.round(ctx.measureText(x).width))); };
 

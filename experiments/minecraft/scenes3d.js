@@ -68,7 +68,7 @@ function buildDims(A) {
   const T3 = A.THREE;
   for (let x = -9; x <= 9; x++) for (let z = -4; z <= 4; z++) A.add(x, -1, z, 'ds_polished');
   const ks = ['grass', 'netherrack', 'end_stone', 'siftground'], ms = [];
-  ks.forEach((k, i) => { const x = -4.5 + i * 3, z = 0; A.add(Math.round(x), 0, z, 'ds_chiseled'); const m = new T3.Mesh(new T3.BoxGeometry(2.1, 2.1, 2.1), W3D.MAT[k]); m.position.set(Math.round(x) + 0.5, 2.6, z + 0.5); m.castShadow = true; A.extra.push(m); ms.push(m); });
+  ks.forEach((k, i) => { const x = -3.9 + i * 2.6, z = 0; { const pm = new T3.Mesh(new T3.BoxGeometry(1, 1, 1), W3D.MAT.ds_chiseled); pm.position.set(x + 0.5, 0.5, z + 0.5); A.extra.push(pm); } const m = new T3.Mesh(new T3.BoxGeometry(1.8, 1.8, 1.8), W3D.MAT[k]); m.position.set(x + 0.5, 2.4, z + 0.5); m.castShadow = true; A.extra.push(m); ms.push(m); });
   const gl = new T3.PointLight(0xffc0b8, 0, 8, 1.4); gl.position.set(5, 3.5, 2.5); A.extra.push(gl);
   A.ref = {ms, gl};
 }
@@ -153,7 +153,7 @@ Object.assign(SC, {
     }
     W3D.draw(ctx, {id: 'dims', build: buildDims, cam: {pos: [0.5, 6, 33], look: [0.5, -1.2, 0.5], fov: 40}, bg: 0x0b0d14, fog: [0x0b0d14, 24, 60], light: {amb: 0.85, hemi: 0.5, sun: 1.3, dir: [8, 20, 12]}, t,
       update: A => { A.ref.ms.forEach((m, i) => { const q = E3((u - i * 0.25) / 0.35); m.scale.setScalar(Math.max(0.001, q)); m.rotation.y = t * 0.8 + i; }); A.ref.gl.intensity = 6 * E3((u - 0.75) / 0.3); }});
-    ['오버월드', '네더', '엔드', '시프트'].forEach((n, i) => { if (u < i * 0.25 + 0.2) return; const [x, y] = W3D.project([Math.round(-4.5 + i * 3) + 0.5, -0.2, 1.2]); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); text(n, x, y + 50, 46, i === 3 ? '#ff9a7a' : '#e6eaf0', 'G11B', 'center', 8); ctx.restore(); });
+    ['오버월드', '네더', '엔드', '시프트'].forEach((n, i) => { if (u < i * 0.25 + 0.2) return; const [x, y] = W3D.project([-3.9 + i * 2.6 + 0.5, -0.2, 1.2]); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); text(n, x, y + 50, 46, i === 3 ? '#ff9a7a' : '#e6eaf0', 'G11B', 'center', 8); ctx.restore(); });
     bigWord('네 번째 차원', u - 0.95, '#ff9a7a');
   },
   ysift(t, d) {
@@ -187,7 +187,7 @@ Object.assign(SC, {
     W3D.draw(ctx, {id: 'pair', build: A => { const T3 = A.THREE; for (let x = -6; x <= 6; x++) for (let z = -3; z <= 3; z++) A.add(x, -1, z, 'ds_polished');
         const a = new T3.Mesh(new T3.BoxGeometry(1.6, 1.6, 1.6), W3D.MAT.rdeep); a.position.set(-1.9, 1.4, 0); const b = new T3.Mesh(new T3.BoxGeometry(1.6, 1.6, 1.6), W3D.MAT.soulshale); b.position.set(1.9, 1.4, 0); a.castShadow = b.castShadow = true;
         const gl = new T3.PointLight(0x5ff0d8, 6, 7, 1.5); gl.position.set(1.9, 2.5, 2); A.extra.push(a, b, gl); A.ref = {a, b}; },
-      cam: {pos: [0, 5, 17], look: [0, 0.3, 0], fov: 42}, bg: 0x0b0d14, fog: [0x0b0d14, 12, 40], light: {amb: 0.6, hemi: 0.4, sun: 1.0, dir: [6, 14, 10]}, t,
+      cam: {pos: [0, 5, 17], look: [0, -0.7, 0], fov: 42}, bg: 0x0b0d14, fog: [0x0b0d14, 12, 40], light: {amb: 0.6, hemi: 0.4, sun: 1.0, dir: [6, 14, 10]}, t,
       update: A => { A.ref.a.rotation.y = t * 0.5; A.ref.b.rotation.y = -t * 0.5; }});
     const p1 = W3D.project([-1.9, 0.3, 0]), p2 = W3D.project([1.9, 0.3, 0]);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); text('고대 도시', p1[0], p1[1] + 80, 50, '#cfd6e0', 'G11B', 'center', 8); text('시프트', p2[0], p2[1] + 80, 50, '#6fe0d0', 'G11B', 'center', 8);
