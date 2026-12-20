@@ -14,7 +14,7 @@ const W = 1080, H = 1920;
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 ctx.imageSmoothingEnabled = false;
 const IMG = {};
-const NAMES = {gear: 'gear', skel: 'powder_ref/skel', stray: 'powder_ref/stray', husk: 'powder_ref/husk', drowned: 'powder_ref/drowned', frostm: 'powder_ref/frost', iceball: 'powder_ref/iceball', lboots: 'powder_ref/lboots', ltunic: 'powder_ref/ltunic', soul: 'powder_ref/soul', snowb: 'powder_ref/snow', steve5: 'powder_ref/steve', zomb5: 'powder_ref/zombie', mtex: 'glitch_ref/missingtex', powder: 'glitch_ref/powder', ptex: 'glitch_ref/powder_tex', dtex: 'glitch_ref/dirt_tex', stex: 'glitch_ref/stone_tex', wtex: 'glitch_ref/planks_tex', sntex: 'glitch_ref/sand_tex', g0: 'gear_ref/Gear_0_(texture)_JE1', g1: 'gear_ref/Gear_1_(texture)_JE1', gshot1: 'gear_ref/Gears', gshot2: 'gear_ref/Gears_Water_and_Lava_(Indev_0.31)', gshotc: 'gear_ref/Gears_on_cobblestone', cob1: 'gear_ref/Cobblestone_(texture)_JE1', rdust: 'gear_ref/Redstone_Dust_JE1_BE1', pascal: 'gear_ref/pascaline', sp1: 'Sponge_JE1_BE1', sp2: 'Sponge_JE2_BE2', sp3: 'Sponge_JE3_BE3', wet: 'Wet_Sponge_JE2_BE2', water: 'Water_JE16',
+const NAMES = {gear: 'gear', chest: 'soul_ref/chest', dtiles: 'soul_ref/dtiles', soulfire: 'soul_ref/soulfire', soultex: 'soul_ref/soultex', skel: 'powder_ref/skel', stray: 'powder_ref/stray', husk: 'powder_ref/husk', drowned: 'powder_ref/drowned', frostm: 'powder_ref/frost', iceball: 'powder_ref/iceball', lboots: 'powder_ref/lboots', ltunic: 'powder_ref/ltunic', soul: 'powder_ref/soul', snowb: 'powder_ref/snow', steve5: 'powder_ref/steve', zomb5: 'powder_ref/zombie', mtex: 'glitch_ref/missingtex', powder: 'glitch_ref/powder', ptex: 'glitch_ref/powder_tex', dtex: 'glitch_ref/dirt_tex', stex: 'glitch_ref/stone_tex', wtex: 'glitch_ref/planks_tex', sntex: 'glitch_ref/sand_tex', g0: 'gear_ref/Gear_0_(texture)_JE1', g1: 'gear_ref/Gear_1_(texture)_JE1', gshot1: 'gear_ref/Gears', gshot2: 'gear_ref/Gears_Water_and_Lava_(Indev_0.31)', gshotc: 'gear_ref/Gears_on_cobblestone', cob1: 'gear_ref/Cobblestone_(texture)_JE1', rdust: 'gear_ref/Redstone_Dust_JE1_BE1', pascal: 'gear_ref/pascaline', sp1: 'Sponge_JE1_BE1', sp2: 'Sponge_JE2_BE2', sp3: 'Sponge_JE3_BE3', wet: 'Wet_Sponge_JE2_BE2', water: 'Water_JE16',
   grass: 'Grass_Block_JE7_BE6', obs: 'Obsidian_JE3_BE2', furnace: 'Furnace_JE4', nether: 'Netherrack_JE4_BE2',
   pris: 'Prismarine_JE2_BE2', sand: 'Sand_JE5_BE3', tnt: 'TNT_JE3_BE2', eg: 'Elder_Guardian_JE2_BE2', cobble: 'Cobblestone_JE5_BE3', lava: 'Lava_JE19', pick: 'Diamond_Pickaxe_JE3_BE3', gun: 'Gunpowder_JE2_BE2', sstone: 'Sandstone_JE6_BE3', plate: 'Stone_Pressure_Plate_JE5_BE2', bedrock: 'Bedrock_JE2_BE2', farmland: 'Farmland_JE4_BE6', seeds: 'Wheat_Seeds_JE1_BE1', dirt: 'Dirt_JE2_BE2', stone: 'Stone_JE5_BE3', steve: 'Steve_classic_JE6', nrc: 'Nether_Reactor_Core_BE1', nrc2: 'Nether_Reactor_Core_BE2', nrci: 'Initialized_Nether_Reactor_Core_BE1', nrcf: 'Finished_Nether_Reactor_Core_BE1', gold: 'Block_of_Gold_JE6_BE3', glow: 'Glowstone_Dust_JE2_BE2', quartz: 'Nether_Quartz_JE2_BE2', iron: 'Iron_Ingot_JE3_BE2', dia: 'Diamond_JE3_BE3', soulsand: 'Soul_Sand_JE2_BE2', pig: 'Zombified_Piglin_JE2', skull: 'Wither_Skeleton_Skull_(S)_JE2', wither: 'Wither_JE2_BE2', sfire: 'Soul_Fire_BE', fire: 'Fire_JE7', sculk: 'Sculk_JE1_BE1', bubble: 'Bubble_Column_JE1_BE1', sstex: 'Soul_Sand_(texture)_JE2_BE2', zombie: 'Zombie_JE5_BE2', warden: 'Warden_JE1_BE1', catalyst: 'Sculk_Catalyst_JE1', shrieker: 'Sculk_Shrieker_JE1_BE2', hoe: 'Diamond_Hoe_JE3_BE3', rdeep: 'Reinforced_Deepslate_JE1_BE1', deepslate: 'Deepslate_JE2', xp: 'Experience_Orb_Value_3-6', vault: 'Vault_JE6_BE5', npick: 'Netherite_Pickaxe_JE3_BE2', dragon: 'Ender_Dragon_JE1_BE1', piston: 'Piston_(U)_JE4', torch: 'Redstone_Torch_JE5', sign: 'Oak_Sign_(12)_JE5', endstone: 'End_Stone_JE3_BE2', honey: 'Honeycomb_JE2_BE2', cslab: 'Exposed_Cut_Copper_Slab_JE1_BE1'};
 window.mob3dReady = new Promise(r => window.__mob3dDone = r);   // 3D 블록 인형 (mobs3d.js)
@@ -417,7 +417,7 @@ const SC = {
     const p = clamp(t / 0.3), s = lerp(1.5, 1, ease(p));
     const sh = t > 0.3 && t < 0.55 ? Math.sin(t * 100) * 12 : 0;
     ctx.save(); ctx.shadowColor = 'rgba(200,230,255,0.45)'; ctx.shadowBlur = 50;   // 어두운 블록(스컬크 등)도 배경과 구분되게
-    if (EP && EP.nextBlock === 'terrain') terrain(t, W / 2, 580, 76); else if (EP && EP.nextBlock === 'glitch') { ctx.globalAlpha = ease(p); texCube(GLITCH, W / 2 + sh, 520 - (s - 1) * 300, 380 * s); ctx.globalAlpha = 1; } else if (EP && EP.nextBlock === 'gear') { ctx.globalAlpha = ease(p); gearPix(W / 2 + sh, 640 - (s - 1) * 300, 300 * s, t * 1.5); ctx.globalAlpha = 1; } else
+    if (EP && EP.nextBlock === 'terrain') terrain(t, W / 2, 580, 76); else if (EP && EP.nextBlock === 'sky') { ctx.globalAlpha = ease(p); skyIsland(W / 2 + sh, 420, 180, t); ctx.globalAlpha = 1; } else if (EP && EP.nextBlock === 'glitch') { ctx.globalAlpha = ease(p); texCube(GLITCH, W / 2 + sh, 520 - (s - 1) * 300, 380 * s); ctx.globalAlpha = 1; } else if (EP && EP.nextBlock === 'gear') { ctx.globalAlpha = ease(p); gearPix(W / 2 + sh, 640 - (s - 1) * 300, 300 * s, t * 1.5); ctx.globalAlpha = 1; } else
     cube(IMG[(EP && EP.nextBlock) || 'obs'], 0, 0, 0, 440 * s, W / 2 + sh, 560 - (s - 1) * 300, ease(p));
     ctx.restore();
     if (t > 0.3) { const q = clamp((t - 0.3) / 0.6); ctx.fillStyle = `rgba(120,100,160,${0.6 * (1 - q)})`; for (let k = -6; k <= 6; k++) ctx.fillRect(snap(W / 2 + k * 60 * (1 + q)), snap(1000 - q * 60 - Math.abs(k) * 6), 18, 18); }
@@ -2031,10 +2031,75 @@ const SC = {
     text('게임', W / 2 - 270, y - 190, 44, '#9aa3b2', 'G11B', 'center', 6); text('현실', W / 2 + 270, y - 190, 44, '#9aa3b2', 'G11B', 'center', 6);
     bigWord('설피', u - 0.55, '#e0b070');
   },
+  // ---------- 조각된 영혼셰일 편 (운영자 2026-12-20): 자막 한 줄마다 컷, 큰 명사 글자, 장면 직접 구현 ----------
+  yhook(t, d) {   // 고대 도시 바닥, 상자가 흔들리다 영혼셰일이 솟아오름
+    bg(); const [k, u] = cut(t, d, 2);
+    if (k === 0) {
+      isoCubes(5, 180, W / 2, 420, (i, j) => (i === 2 && j === 2) ? null : ((i * 3 + j * 7) % 5 === 0 ? IMG.sculk : IMG.dtiles));
+      const sh = u > 0.3 && u < 1.0 ? Math.sin(u * 60) * 8 : 0, cx = W / 2 + sh, cy = 420 + 4 * 180 * 66.5 / 268;
+      cube(IMG.chest, 0, 0, 0, 180, cx, cy);
+      if (u > 1.0) { const q = ease(clamp((u - 1.0) / 0.6)); ctx.save(); ctx.shadowColor = '#6fe0d0'; ctx.shadowBlur = 40; cube(IMG.soul, 0, 0, 0, 120 + 140 * q, W / 2, cy - 260 * q); ctx.restore(); }
+      if (u > 0.98 && u < 1.1) flash('rgba(120,240,220,0.5)');
+      soulWisps(t, W / 2, 620, 0.6);
+      bigWord(u < 1.0 ? '고대 도시' : '몹의 얼굴', u < 1.0 ? u - 0.1 : u - 1.05, u < 1.0 ? '#cfd6e0' : '#6fe0d0');
+      return;
+    }
+    const q = back(u / 0.35); ctx.save(); ctx.shadowColor = '#6fe0d0'; ctx.shadowBlur = 50 + 20 * Math.sin(u * 4); cube(IMG.soul, 0, 0, 0, 460 * q, W / 2, 400 + Math.sin(u * 3) * 12); ctx.restore();
+    soulWisps(t, W / 2, 700, 1);
+    bigWord('조각된 영혼셰일', u - 0.15, '#6fe0d0');
+  },
+  ysinger(t, d) {
+    bg(); const [k, u] = cut(t, d, 2);
+    if (k === 0) {   // 블록 앞면의 얼굴을 크게
+      const z = ease(clamp(u / 0.8)), S = lerp(180, 600, z);
+      ctx.save(); ctx.shadowColor = '#6fe0d0'; ctx.shadowBlur = 40; ctx.imageSmoothingEnabled = false; ctx.drawImage(IMG.soultex, W / 2 - S / 2, 620 - S / 2, S, S); ctx.restore();
+      if (u < 0.9) text('12월 업데이트', W / 2, 300, 64, '#7fd4ff', 'G11B', 'center', 8);
+      bigWord('싱어', u - 0.9, '#6fe0d0');
+      return;
+    }
+    // 차원 넷: 오버월드 · 네더 · 엔드 · ?(시프트)
+    const L = [[IMG.grass, '오버월드'], [IMG.nether, '네더'], [IMG.endstone, '엔드']];
+    L.forEach(([im, n], i) => { const q = back((u - i * 0.18) / 0.3); if (q <= 0) return; const x = 150 + i * 260; cube(im, 0, 0, 0, 210 * q, x, 520); text(n, x, 820, 46, '#cfd6e0', 'G11B', 'center', 6); });
+    const q4 = back((u - 0.7) / 0.35);
+    if (q4 > 0) { const x = 150 + 3 * 260; ctx.save(); ctx.translate(x, 650); ctx.scale(q4, q4); ctx.shadowColor = '#ff9a7a'; ctx.shadowBlur = 40 + 20 * Math.sin(u * 5); box(-80, -90, 160, 180, '#3a2030', '#ff9a7a', 8); text('?', 0, 50, 150, '#6fe0d0', 'G14', 'center', 0); ctx.restore(); text('시프트 · 2027', x, 820, 46, '#ff9a7a', 'G11B', 'center', 6); }
+    bigWord('네 번째 차원', u - 0.75, '#ff9a7a');
+  },
+  ysift(t, d) {
+    bg(); const [k, u] = cut(t, d, 4);
+    if (k === 0) { soulWisps(t, W / 2, 900, 1.2); const q = back(u / 0.3); ctx.save(); ctx.shadowColor = '#6fe0d0'; ctx.shadowBlur = 30; cube(IMG.soul, 0, 0, 0, 200 * q, W / 2, 520); ctx.restore(); bigWord('던전스 2', u - 0.1, '#ffd27a'); return; }
+    if (k === 1) {   // 던전스 2 속 시프트: 붉은 스컬크 땅, 청록 풀, 떠다니는 영혼
+      isoCubes(6, 140, W / 2, 400, () => 'red');
+      tealPlants(W / 2, 400, 140, t); soulWisps(t, W / 2, 760, 1.6);
+      bigWord(u < 1.3 ? '붉은 스컬크' : '영혼', u < 1.3 ? u - 0.1 : u - 1.3, u < 1.3 ? '#ff7a6a' : '#bff4ff'); return;
+    }
+    if (k === 2) {   // 딥 다크의 문 → 안쪽이 시프트 색으로 빛남
+      isoCubes(6, 140, W / 2, 470, (i, j) => (i + j) % 4 === 0 ? IMG.sculk : IMG.dtiles);
+      portalFrame(W / 2, 600, u); bigWord('딥 다크 포털', u - 0.2, '#8fd0ff'); return;
+    }
+    isoCubes(6, 140, W / 2, 470, (i, j) => ((i + j) % 4 === 0 || (u > 0.4 && Math.hypot(i - 2.5, j - 2.5) < 1 + u * 2.2)) ? IMG.sculk : IMG.dtiles);
+    portalFrame(W / 2, 600, 2 + u);
+    bigWord('스컬크의 고향', u - 0.2, '#6fe0d0');
+  },
+  yshale(t, d) {
+    bg(); const [k, u] = cut(t, d, 3);
+    if (k < 2) {   // 셰일 단면: 얇은 층이 겹친 돌, 그 안에 화석 → 영혼셰일 얼굴
+      shaleLayers(u + k * 3);
+      if (k === 0) { if (u > 0.9) fossil(W / 2, 560, clamp((u - 0.9) / 0.4)); bigWord(u < 0.9 ? '셰일' : '화석', u < 0.9 ? u - 0.1 : u - 0.9, '#d8c8a8'); return; }
+      fossil(W / 2 - 240, 520, 1, 0.5);
+      const q = back((u - 0.2) / 0.35); if (q > 0) { ctx.save(); ctx.shadowColor = '#6fe0d0'; ctx.shadowBlur = 40; ctx.imageSmoothingEnabled = false; ctx.drawImage(IMG.soultex, W / 2 + 120 - 110 * q, 560 - 110 * q, 220 * q, 220 * q); ctx.restore(); }
+      bigWord('싱어의 얼굴', u - 0.3, '#6fe0d0'); return;
+    }
+    // 고대 도시 vs 시프트: 어느 쪽이 먼저?
+    const q1 = back(u / 0.3), q2 = back((u - 0.25) / 0.3), qq = back((u - 0.6) / 0.3);
+    if (q1 > 0) { cube(IMG.rdeep, 0, 0, 0, 280 * q1, W / 2 - 270, 470); text('고대 도시', W / 2 - 270, 800, 50, '#cfd6e0', 'G11B', 'center', 6); }
+    if (q2 > 0) { ctx.save(); ctx.shadowColor = '#6fe0d0'; ctx.shadowBlur = 30; cube(IMG.soul, 0, 0, 0, 280 * q2, W / 2 + 270, 470); ctx.restore(); text('시프트', W / 2 + 270, 800, 50, '#6fe0d0', 'G11B', 'center', 6); }
+    if (qq > 0) { ctx.save(); ctx.translate(W / 2, 640 + Math.sin(u * 5) * 10); ctx.scale(qq, qq); text('?', 0, 50, 220, '#ffe45c', 'G14', 'center', 16); ctx.restore(); }
+    bigWord('어느 쪽이 먼저', u - 0.3, '#ffe45c');
+  },
   follow(t, d) {
     bg('#07070a', '#0d0d12', 0.02);
     ctx.save(); ctx.shadowColor = 'rgba(200,230,255,0.45)'; ctx.shadowBlur = 50;
-    if (EP && EP.nextBlock === 'terrain') terrain(9, W / 2, 580, 76, false); else if (EP && EP.nextBlock === 'glitch') { texCube(GLITCH, W / 2, 520, 380); } else if (EP && EP.nextBlock === 'gear') { gearPix(W / 2, 640, 300, t * 1.5); } else
+    if (EP && EP.nextBlock === 'terrain') terrain(9, W / 2, 580, 76, false); else if (EP && EP.nextBlock === 'sky') { skyIsland(W / 2, 420, 180, t + 3); } else if (EP && EP.nextBlock === 'glitch') { texCube(GLITCH, W / 2, 520, 380); } else if (EP && EP.nextBlock === 'gear') { gearPix(W / 2, 640, 300, t * 1.5); } else
     cube(IMG[(EP && EP.nextBlock) || 'obs'], 0, 0, 0, 440, W / 2, 560, 1);
     ctx.restore();
     const a = clamp(t / 0.5);
@@ -2267,9 +2332,51 @@ const SHOE = (() => {   // 설피 아이템 그림 (우리 픽셀 그림, 16칸,
 function shoeUnder(cx, y) {   // 발밑 설피 (옆에서 본 납작한 모양)
   ctx.save(); ctx.translate(cx, y); ctx.scale(1, 0.28); ctx.rotate(Math.PI / 2); ctx.imageSmoothingEnabled = false; ctx.drawImage(SHOE, -110, -110, 220, 220); ctx.restore();
 }
+function isoCubes(n, S, ox, oy, pick) {   // n×n 블록 바닥 (블록 렌더 그림), pick(i,j) → 그림 / 'red'(붉은 스컬크) / null(비움)
+  for (let sum = 0; sum <= 2 * (n - 1); sum++) for (let i = 0; i < n; i++) { const j = sum - i; if (j < 0 || j >= n) continue;
+    const im = pick(i, j); if (!im) continue;
+    if (im === 'red') { ctx.save(); ctx.filter = 'hue-rotate(170deg) saturate(1.6) brightness(1.15)'; cube(IMG.sculk, i, j, 0, S, ox - (n - 1) * 0, oy); ctx.restore(); }
+    else cube(im, i, j, 0, S, ox, oy);
+  }
+}
+function soulWisps(t, cx, cy, a = 1) {   // 떠오르는 영혼 (영혼 불꽃 텍스처 한 칸씩)
+  const R = rnd(17); ctx.imageSmoothingEnabled = false;
+  for (let i = 0; i < 9; i++) { const ph = (t * (0.25 + R() * 0.2) + R()) % 1, x = cx + (R() - 0.5) * 760 + Math.sin(t * 2 + i) * 20, y = cy - ph * 600, s = 40 + R() * 30, f = Math.floor(t * 12 + i * 5) % 32;
+    ctx.globalAlpha = a * Math.sin(ph * Math.PI) * 0.8; ctx.drawImage(IMG.soulfire, 0, f * 16, 16, 16, x - s / 2, y - s / 2, s, s); }
+  ctx.globalAlpha = 1;
+}
+function tealPlants(ox, oy, S, t) {   // 청록 풀 (우리 픽셀 그림)
+  const R = rnd(23), k = S / 268;
+  for (let n = 0; n < 12; n++) { const i = Math.floor(R() * 6), j = Math.floor(R() * 6), x = ox + (i - j) * 134 * k, y = oy + (i + j) * 66.5 * k + 20 * k, h = 30 + R() * 40, sw = Math.sin(t * 2 + n) * 4;
+    ctx.fillStyle = '#2fb8a8'; ctx.fillRect(snap(x - 6 + sw), y - h, 12, h); ctx.fillStyle = '#5fe0c8'; ctx.fillRect(snap(x - 18 + sw), y - h, 12, 12); ctx.fillRect(snap(x + 6 + sw), y - h + 12, 12, 12); }
+}
+function portalFrame(cx, by, u) {   // 강화된 심층암 문틀 + 안쪽이 시프트 색으로 일렁임
+  const S = 110, k = S / 268, gl = clamp(u / 0.8);
+  const g = ctx.createLinearGradient(cx - 160, by - 420, cx + 160, by); g.addColorStop(0, `rgba(255,120,100,${0.55 * gl})`); g.addColorStop(1, `rgba(60,220,200,${0.55 * gl})`);
+  ctx.fillStyle = g; ctx.fillRect(cx - 150, by - 290, 300, 270);
+  const R = rnd(9); ctx.fillStyle = `rgba(255,255,255,${0.7 * gl})`; for (let n = 0; n < 14; n++) { const y = by - 30 - ((u * 120 + R() * 260) % 250); ctx.fillRect(snap(cx - 140 + R() * 280), snap(y), 10, 10); }
+  for (let z = 0; z < 4; z++) { cube(IMG.rdeep, 0, 0, z, S, cx - 205, by - 40); cube(IMG.rdeep, 0, 0, z, S, cx + 205, by - 40); }
+  for (let x = -205; x <= 205; x += 102) cube(IMG.rdeep, 0, 0, 4, S, cx + x, by - 40);
+}
+function shaleLayers(u) {   // 셰일: 진흙이 쌓인 얇은 층 (우리 그림)
+  const cols = ['#5b5550', '#6a635c', '#514b46', '#736b62', '#5f5852', '#48433f'], R = rnd(31);
+  ctx.save(); ctx.beginPath(); ctx.rect(60, 300, W - 120, 460); ctx.clip();
+  for (let y = 300, n = 0; y < 760; n++) { const h = 30 + Math.floor(R() * 4) * 12; ctx.fillStyle = cols[n % cols.length]; ctx.fillRect(60, y, W - 120, h);
+    ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(60, y + h - 6, W - 120, 6); y += h; }
+  ctx.restore(); ctx.strokeStyle = '#000'; ctx.lineWidth = 8; ctx.strokeRect(60, 300, W - 120, 460);
+}
+function fossil(cx, cy, a, sc = 1) {   // 물고기 뼈 화석 (우리 픽셀 그림)
+  ctx.globalAlpha = a; sprite(['......bb..........', '.b...bbbb.........', '.bb.b.b.b.b.b.b.bb', '.bbbbbbbbbbbbbbbbb', '.bb.b.b.b.b.b.b.bb', '.b...bbbb.........', '......bb..........'], {b: '#d8c8a8'}, cx, cy, 18 * sc); ctx.globalAlpha = 1;
+}
+function skyIsland(cx, top, S, t) {   // 하늘 차원 떠 있는 섬 (다음 편 예고): 풀 3×3 + 흙 + 아래로 흐르는 물 + 구름
+  const k = S / 268, bob = Math.sin(t * 2) * 8;
+  ctx.fillStyle = '#3f76e4'; ctx.fillRect(cx + 20, top + 280 + bob, 26, 300);
+  for (let sum = 0; sum <= 4; sum++) for (let i = 0; i < 3; i++) { const j = sum - i; if (j < 0 || j > 2) continue; cube(IMG.dirt, i, j, -1, S, cx, top + bob); cube(IMG.grass, i, j, 0, S, cx, top + bob); }
+  ctx.fillStyle = 'rgba(255,255,255,0.9)'; [[-300, 430], [140, 480], [-120, 560]].forEach(([x, y], n) => { const X = snap(cx + x + Math.sin(t + n) * 20); ctx.fillRect(X, top + y, 220, 36); ctx.fillRect(X + 36, top + y - 24, 120, 24); ctx.fillRect(X + 72, top + y + 36, 108, 18); });
+}
 function cut(t, d, n) { let k = 0; for (let i = 1; i < n; i++) if (t >= subAt(i, d * i / n)) k = i; return [k, t - (k ? subAt(k, d * k / n) : 0)]; }   // 지금 몇 번째 자막 컷인지, 그 컷 안의 시간
 function bigWord(w, u, col = '#fff', y = 290) {   // 가운데 큰 명사 글자: 커지며 들어오고 잠깐 색이 갈라졌다 자리 잡음
-  if (u <= 0) return; const q = clamp(u / 0.18), z = lerp(1.5, 1, ease(q)), sz = w.length > 6 ? 110 : 140;
+  if (u <= 0) return; y += window.BW_OFF || 0; const q = clamp(u / 0.18), z = lerp(1.5, 1, ease(q)), sz = w.length > 6 ? 110 : 140;
   ctx.save(); ctx.translate(W / 2, y); ctx.scale(z, z); ctx.globalAlpha = q;
   if (u < 0.35) { const o = (1 - u / 0.35) * 14; text(w, -o, 0, sz, '#ff2a6a', 'G14', 'center', 0); text(w, o, 0, sz, '#2ad4ff', 'G14', 'center', 0); }
   text(w, 0, 0, sz, col, 'G14', 'center', 16); ctx.restore();
@@ -2331,6 +2438,7 @@ window.renderAt = (idx, t, d, sub, year) => {
      const z = 1 + 0.14 * (1 - ease(t / 0.3)); ctx.translate(W / 2, 600); ctx.scale(z, z); ctx.translate(-W / 2, -600); }   // 장면 전환: 살짝 당겨 들어오기 (운영자 2026-11-24 '장면 전환 지루하지 않게')
   }
   window.FLASHC = null;
+  window.BW_OFF = 0; if (/^y/.test(name)) { ctx.translate(0, 170); window.BW_OFF = -170; }   // 영혼셰일 편: 그림을 가운데로, 큰 글자는 제자리 (운영자 2026-12-09 '가운데로')
   SC[name](t, d);
   ctx.restore();
   if (window.FLASHC) { ctx.fillStyle = window.FLASHC; ctx.fillRect(0, 0, W, H); window.FLASHC = null; }
