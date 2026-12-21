@@ -1,0 +1,18 @@
+{
+  "approved": true,
+  "approved_at": "2026-12-21T14:45:00+09:00",
+  "date": "2026-12-21",
+  "type": "video",
+  "format": "explain",
+  "prebuilt": true,
+  "rights": "original",
+  "credit": "직접 제작 (블록 텍스처 minecraft.wiki, 3D 블록 장면 직접 구현, 효과음 마인크래프트 게임 소리, 목소리 일레븐랩스 Starter)",
+  "rights_note": "Minecraft 콘텐츠는 Mojang 사용 지침(영상 허용) 안에서, 로고·게임 음악 안 씀. 위키 스크린샷·그림은 붙이지 않고 참고만.",
+  "id": "2026-12-21-video-sky",
+  "title": "하늘 차원",
+  "topic": "마인크래프트 · 하늘 차원 · 엔드",
+  "caption": "엔드는 원래 침대에서 잠들면 갈 수 있는, 하늘에 떠 있는 섬이었어요 ☁️\n\n하늘 차원은 2011년 베타 1.6 코드에 숨어 있던 차원이에요. 항상 한낮이고, 섬 아래로는 구름과 공허뿐이었고, 자연 스폰되는 몹은 닭 하나였어요.\n마크는 위에서 내려오는 햇빛을 블록마다 계산하는데, 떠 있는 섬에서는 이 계산이 너무 느렸어요. 그래서 해를 없애고 모든 곳을 같은 밝기로 바꿨고, 2011년 10월 이름도 엔드로 바뀌었어요.\n1.8 전까지 엔드 바이옴 이름은 Sky였고, 지금 엔드에서 침대를 쓰면 폭발해요. 대신 엔딩에서 플레이어는 긴 꿈에서 깨어나죠.\n\n다음 편은 고드름 🧊",
+  "hashtags": ["#마인크래프트", "#마크", "#마인크래프트역사", "#엔드"],
+  "publish_at": "2026-12-22T09:00:00+09:00",
+  "note": "마인크래프트 블록 17편. make.py(episodes/sky.json, seed 7), 3D 장면 world3d.js·scenes3d.js. 사실 출처: minecraft.wiki Sky_dimension, The_End, Bed, End_Poem, Minecraft.net 'Block of the Week: End Stone'(2017)."
+}

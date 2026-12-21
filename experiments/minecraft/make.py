@@ -181,6 +181,11 @@ CUES = {
     "yhook": [(1.0, "pop"), ("s1", "pop")],   # 첫 줄 목소리가 묻히지 않게 앞쪽 효과음 뺌 (운영자 2026-12-20)
     "ysinger": [(0.1, "whoosh"), (0.9, "slap"), ("s1", "pop"), ("s1+0.18", "pop"), ("s1+0.36", "pop"), ("s1+0.7", "boom")],
     "ysift": [(0.1, "pop"), ("s1", "whoosh"), ("s2", "mc:Sculk_charge1@0.5"), ("s3", "mc:Sculk_spread1@0.5")],
+    "ykhook": [("s1", "whoosh"), ("s1+1.2", "pop")],   # 첫 줄 밑엔 효과음 없음
+    "ykisland": [(0.2, "pop"), ("s2", "pop"), ("s2+0.5", "mc:Grass_dig1@0.3")],
+    "yklight": [(0.15, "pop"), ("s1", "whoosh"), ("s2", "mc:Click@0.4"), ("s3", "whoosh")],
+    "ykend": [(0.1, "mc:End_portal_activation@0.35~1.4"), ("s1", "pop")],
+    "ykbed": [(0.3, "mc:Click@0.5"), ("s1", "mc:Explosion1@0.55"), ("s2", "whoosh")],
     "yshale": [(0.1, "mc:Page_turn1@0.5"), (0.9, "pop"), ("s1+0.2", "slap"), ("s2", "whoosh"), ("s2+0.6", "pop")],
     "vhook": [(0.2, "whoosh"), (1.0, "boom"), (1.75, "whoosh"), ("s1", "pop")],
     "vbasic": [(0.1, "pop"), ("s1", "whoosh"), ("s2", "crack")],
@@ -484,7 +489,7 @@ def render_video(scenes, total, fps, wav, out, meta=None):
         pg.goto(f"http://127.0.0.1:{srv.server_port}/scene.html")
         pg.evaluate("window.ready")
         pg.evaluate("ep => { window.EP = ep; }", dict(meta or {}, scenes=scenes))   # years·nextBlock 등도 넘김
-        subs = [x[0] for sc in scenes for x in sc.get("subs", [])]
+        subs = [y for sc in scenes for x in sc.get("subs", []) for y in x[0].split("/")]
         for txt, ws in zip(subs, pg.evaluate("s => subWidths(s)", subs)):   # 자막이 세 줄로 넘치지 않게 미리 경고
             if max(ws) > 940:
                 print(f"  ! 자막 한 줄이 너무 김({max(ws)}px > 940): {txt}  → 대본에서 | 로 나누거나 줄을 쪼갤 것", file=sys.stderr)

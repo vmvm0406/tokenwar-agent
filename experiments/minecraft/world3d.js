@@ -51,6 +51,13 @@ function defineBlocks() {
   MAT.soulshale = six(F('soulshale'), F('soulshale'), F('soulshale'), {emissive: 0x0b3a34, emissiveIntensity: 0.3});
   MAT.grass = six(F('grass_side'), tint(IMGS.grass_top, 0x79c05a), F('dirt'));
   MAT.dirt = six(F('dirt')); MAT.netherrack = six(F('netherrack')); MAT.end_stone = six(F('end_stone'));
+  // 하늘 차원 편: 참나무·흑요석·꽁꽁 언 얼음 (게임 색을 따라 16px로 그림)
+  const bark = paint('#6b5130', g => { for (let x = 0; x < 16; x++) for (let y = 0; y < 16; y++) if ((x * 7 + (y >> 1) * 3) % 5 === 0 || rnd() < 0.18) { g.fillStyle = rnd() < 0.5 ? '#4f3b22' : '#7d6038'; g.fillRect(x, y, 1, 1); } });
+  const ring = paint('#b8945f', g => { g.strokeStyle = '#97764a'; for (const r of [2, 4.5, 7]) { g.strokeRect(8 - r, 8 - r, r * 2, r * 2); } g.strokeStyle = '#6b5130'; g.strokeRect(0.5, 0.5, 15, 15); });
+  MAT.oak_log = six(bark, ring, ring);
+  MAT.oak_leaves = six(paint('#4f8a2e', clumps(['#3d7024', '#6aa63c', '#2f5a1c', '#7fbf4a'], 120)));
+  MAT.obsidian = six(paint('#15101f', clumps(['#241a36', '#0b0812', '#3a2a55', '#1c1428'], 90)));
+  MAT.packed_ice = six(paint('#8fb4f5', clumps(['#a8c6ff', '#7ca5f4', '#bcd4ff', '#85adf8'], 90)));
 }
 
 // 상자 (엔티티 텍스처 64×64 그대로: 아래통 14×10×14, 뚜껑 14×5×14, 자물쇠 2×4×1)
